@@ -27,6 +27,15 @@ CREATE TABLE cargos (
 );
 CREATE INDEX ix_cargos_titulo ON cargos (titulo);
 
+-- Competências do cargo (sempre pertencem a um cargo; saem junto com ele).
+CREATE TABLE cargo_competencias (
+    id       SERIAL PRIMARY KEY,
+    cargo_id INTEGER      NOT NULL REFERENCES cargos (id) ON DELETE CASCADE,
+    nome     VARCHAR(150) NOT NULL,
+    ordem    INTEGER      NOT NULL
+);
+CREATE INDEX ix_cargo_competencias_cargo_id ON cargo_competencias (cargo_id);
+
 CREATE TABLE trilhas (
     id            SERIAL PRIMARY KEY,
     nome          VARCHAR(150) NOT NULL,

@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace TrilhasCarreira.Dominio.Entidades;
 
 /// <summary>Ficha do cargo, mantida na aba "Cadastre um cargo".</summary>
@@ -19,6 +21,9 @@ public class Cargo
     public string? RequisitosTecnicos { get; set; }
     public string? IndicadoresDeResultado { get; set; }
     public string? CriteriosDeSucesso { get; set; }
+
+    /// <summary>Competências exigidas pelo cargo, na ordem de exibição. Sempre pertencem ao cargo.</summary>
+    public List<CompetenciaCargo> Competencias { get; set; } = new();
 
     /// <summary>Salário-base. Visível e editável só pelo RH Admin; nunca exibido ao colaborador (RN06).</summary>
     public decimal? SalarioBase { get; set; }
@@ -54,6 +59,9 @@ public class Cargo
         IndicadoresDeResultado = Limpar(d.IndicadoresDeResultado);
         CriteriosDeSucesso = Limpar(d.CriteriosDeSucesso);
         SalarioBase = d.SalarioBase;
+        Competencias = DadosCargo.LimparCompetencias(d.Competencias)
+            .Select((nome, i) => new CompetenciaCargo { Nome = nome, Ordem = i + 1 })
+            .ToList();
     }
 
     public DadosCargo ExtrairDados() => new()
@@ -71,7 +79,8 @@ public class Cargo
         RequisitosTecnicos = RequisitosTecnicos,
         IndicadoresDeResultado = IndicadoresDeResultado,
         CriteriosDeSucesso = CriteriosDeSucesso,
-        SalarioBase = SalarioBase
+        SalarioBase = SalarioBase,
+        Competencias = Competencias.OrderBy(c => c.Ordem).Select(c => c.Nome).ToList()
     };
 
     private static string? Limpar(string? valor) =>
@@ -95,4 +104,28 @@ public class DadosCargo
     public string? IndicadoresDeResultado { get; set; }
     public string? CriteriosDeSucesso { get; set; }
     public decimal? SalarioBase { get; set; }
+    public List<string> Competencias { get; set; } = new();
+
+    /// <summary>Competências como texto, uma por linha (usado no formulário).</summary>
+    [JsonIgnore]
+    public string CompetenciasEmLinhas
+    {
+        get => string.Join("\n", Competencias);
+        set => Competencias = LimparCompetencias((value ?? string.Empty).Split('\n')).ToList();
+    }
+
+    /// <summary>Tira marcadores, espaços e pontuação final; ignora linhas vazias e repetidas.</summary>
+    public static IEnumerable<string> LimparCompetencias(IEnumerable<string>? itens) =>
+        (itens ?? Enumerable.Empty<string>())
+            .Select(c => c.Trim().TrimStart('•', '-', '*', '·').Trim().TrimEnd(';', '.', ',').Trim())
+            .Where(c => c.Length > 0)
+            .Distinct(StringComparer.OrdinalIgnoreCase);
+}
+
+/// <summary>Competência (técnica ou comportamental) de um cargo.</summary>
+public class CompetenciaCargo
+{
+    public int Id { get; set; }
+    public string Nome { get; set; } = string.Empty;
+    public int Ordem { get; set; }
 }

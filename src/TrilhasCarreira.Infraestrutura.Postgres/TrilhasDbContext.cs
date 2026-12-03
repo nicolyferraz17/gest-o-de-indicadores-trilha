@@ -38,6 +38,13 @@ public class TrilhasDbContext : DbContext, IUnidadeDeTrabalho
             e.Property(x => x.Familia).HasMaxLength(120);
             e.Property(x => x.Cbo).HasMaxLength(20);
             e.Property(x => x.SalarioBase).HasPrecision(12, 2);
+            e.OwnsMany(x => x.Competencias, c =>
+            {
+                c.ToTable("cargo_competencias");
+                c.WithOwner().HasForeignKey("CargoId");
+                c.HasKey(x => x.Id);
+                c.Property(x => x.Nome).HasMaxLength(150).IsRequired();
+            });
         });
 
         b.Entity<Trilha>(e =>

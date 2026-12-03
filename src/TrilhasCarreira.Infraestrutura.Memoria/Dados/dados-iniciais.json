@@ -15,7 +15,8 @@
    "requisitosTecnicos": "Formação: Desejável Ensino superior em andamento\n Excel para interpretação de indicadores e noções de custos/precificação.\n Desejável experiência em negociação e atendimento ao cliente",
    "indicadoresDeResultado": "Produtividade;",
    "criteriosDeSucesso": "Assegurar o atendimento ágil e correto das demandas operacionais de sinistros, assegurando o cumprimento dos prazos, das regras de negócio e dos processos estabelecidos, contribuindo para a satisfação das lojas, seguradoras e clientes.",
-   "dataUltimaAtualizacao": null
+   "dataUltimaAtualizacao": null,
+   "competencias": []
   },
   {
    "id": 2,
@@ -32,7 +33,29 @@
    "requisitosTecnicos": "Formação: Ensino superior em andamento\n Experiência: Vivência em processos de análise, operações de sinistros ou assistência automotiva.\n Conhecimento: Excel para interpretação de indicadores e noções de custos/precificação.",
    "indicadoresDeResultado": "Quantidade de chamados atendidos.",
    "criteriosDeSucesso": "Executar com qualidade e autonomia as atividades de regulação e negociação de sinistros de baixa complexidade, mantendo relacionamento eficaz com clientes internos e externos, solucionando ocorrências de sua alçada e contribuindo para o alcance dos indicadores de prazo, qualidade e custo.",
-   "dataUltimaAtualizacao": null
+   "dataUltimaAtualizacao": null,
+   "competencias": [
+    {
+     "nome": "Comunicação assertiva",
+     "ordem": 1
+    },
+    {
+     "nome": "Poder de negociação",
+     "ordem": 2
+    },
+    {
+     "nome": "Relacionamento interpessoal",
+     "ordem": 3
+    },
+    {
+     "nome": "Organização",
+     "ordem": 4
+    },
+    {
+     "nome": "Orientação por metas",
+     "ordem": 5
+    }
+   ]
   },
   {
    "id": 3,
@@ -49,7 +72,29 @@
    "requisitosTecnicos": "Formação: Desejável Graduação completa ou em Administração, Engenharia de produção ou áreas afins;\n Diferencial: Experiência em negociação e atendimento ao cliente.",
    "indicadoresDeResultado": "Custo médio de sinistro. Contato com o cliente. % de fornecimento e atacado/sinistro. Reparo. NPS. Resolutividade. MVR. Absenteísmo. Procedência. Produtividade. Auditoria",
    "criteriosDeSucesso": "Ser capaz de negociar ordens de serviço de valor médio com autonomia, garantindo um atendimento ágil e de qualidade, se relacionando de forma eficaz com clientes internos e externos, resolvendo conflitos e mantendo aderência aos indicadores.",
-   "dataUltimaAtualizacao": null
+   "dataUltimaAtualizacao": null,
+   "competencias": [
+    {
+     "nome": "Comunicação assertiva",
+     "ordem": 1
+    },
+    {
+     "nome": "Poder de negociação",
+     "ordem": 2
+    },
+    {
+     "nome": "Relacionamento interpessoal",
+     "ordem": 3
+    },
+    {
+     "nome": "Organização",
+     "ordem": 4
+    },
+    {
+     "nome": "Orientação por metas",
+     "ordem": 5
+    }
+   ]
   },
   {
    "id": 4,
@@ -66,7 +111,29 @@
    "requisitosTecnicos": "Formação: Desejável Graduação completa em Administração, Engenharia de produção ou áreas afins;\n Alto domínio em negociação e atendimento ao cliente.",
    "indicadoresDeResultado": "Custo médio de sinistro. % de fornecimento e atacado/sinistro. NPS. Resolutividade. MVR. Absenteísmo. Procedência. Produtividade. Auditoria.",
    "criteriosDeSucesso": "Ser capaz de conduzir negociações de médio/alto valor com excelência, atuar na solução de problemas complexos, manter relacionamentos estratégicos com clientes, controlar conflitos com autonomia e superar indicadores de desempenho.",
-   "dataUltimaAtualizacao": null
+   "dataUltimaAtualizacao": null,
+   "competencias": [
+    {
+     "nome": "Comunicação assertiva",
+     "ordem": 1
+    },
+    {
+     "nome": "Poder de negociação",
+     "ordem": 2
+    },
+    {
+     "nome": "Relacionamento interpessoal",
+     "ordem": 3
+    },
+    {
+     "nome": "Organização",
+     "ordem": 4
+    },
+    {
+     "nome": "Orientação por metas",
+     "ordem": 5
+    }
+   ]
   },
   {
    "id": 5,
@@ -83,7 +150,29 @@
    "requisitosTecnicos": "Formação: Desejável Graduação completa em Administração, Engenharia de produção ou áreas afins;\n Alto domínio em negociação e atendimento ao cliente.",
    "indicadoresDeResultado": "Custo médio de sinistro. % de fornecimento e atacado/sinistro. Reparo. NPS. Resolutividade. MVR. Absenteísmo. Procedência. Produtividade. Auditoria",
    "criteriosDeSucesso": "Ser capaz de ser referência técnica em negociações de alto valor com ampla autonomia, atuar estrategicamente na resolução de conflitos, influenciar positivamente clientes internos e externos e impulsionar os resultados da área com excelência.",
-   "dataUltimaAtualizacao": null
+   "dataUltimaAtualizacao": null,
+   "competencias": [
+    {
+     "nome": "Comunicação assertiva",
+     "ordem": 1
+    },
+    {
+     "nome": "Poder de negociação",
+     "ordem": 2
+    },
+    {
+     "nome": "Relacionamento interpessoal",
+     "ordem": 3
+    },
+    {
+     "nome": "Organização",
+     "ordem": 4
+    },
+    {
+     "nome": "Orientação por metas",
+     "ordem": 5
+    }
+   ]
   },
   {
    "id": 6,
@@ -100,7 +189,29 @@
    "requisitosTecnicos": "Negociar peças de veículos específicas de alto valor, conforme classificação da área, com todos os credenciados e concessionárias;\nTratar com urgência os atendimentos dos clientes com objetivo de evitar reclamações;\nContribuir com a identificação de problemas da área e apoiar na solução;\nInovar e melhorar os processos;\nFazer contatos telefônicos com segurados e corretores sempre que necessário;\nApoiar as áreas de staff na resolução de problemas nos atendimentos sempre que acionados;\nAtuar na regulação dos sinistros para evitar fraudes;\nExecutar outras atividades correlatas.",
    "indicadoresDeResultado": "Tempo de execução de projetos de telefonia. Taxa de incidentes críticos resolvidos. Aderência a padrões de arquitetura de voz. SLA de Voz. Documentação de Configurações e Inventário de Equipamentos. Atualizações de Firmware e Patches de Sistemas. Auditoria de Uso e Conformidade com Políticas de Comunicação",
    "criteriosDeSucesso": "Ser capaz de se relacionar com cliente interno e cliente externo, saber gerir conflitos e estar e estar aderente aos indicadores de resultado.",
-   "dataUltimaAtualizacao": null
+   "dataUltimaAtualizacao": null,
+   "competencias": [
+    {
+     "nome": "Análise crítica",
+     "ordem": 1
+    },
+    {
+     "nome": "Atenção a detalhes",
+     "ordem": 2
+    },
+    {
+     "nome": "Comunicação assertiva",
+     "ordem": 3
+    },
+    {
+     "nome": "Organização",
+     "ordem": 4
+    },
+    {
+     "nome": "Foco em qualidade",
+     "ordem": 5
+    }
+   ]
   },
   {
    "id": 7,
@@ -117,7 +228,29 @@
    "requisitosTecnicos": "Formação: Superior completo em Administração ou áreas correlatas;\n Diferencial: Pós Graduação em áreas correlatas.",
    "indicadoresDeResultado": "Acuracidade de saldo de estoque",
    "criteriosDeSucesso": "Resultado: Superar as metas de Produtividade, Monitoria, Efetividade e Retorno. Comportamento: Estruturar estudo de problemas e plano de ação com metodologia. Conseguir propor ações de forma coerente e colocalas em prática.",
-   "dataUltimaAtualizacao": null
+   "dataUltimaAtualizacao": null,
+   "competencias": [
+    {
+     "nome": "Liderança",
+     "ordem": 1
+    },
+    {
+     "nome": "Negociação",
+     "ordem": 2
+    },
+    {
+     "nome": "Relacionamento Interpessoal",
+     "ordem": 3
+    },
+    {
+     "nome": "Comunicação",
+     "ordem": 4
+    },
+    {
+     "nome": "Foco em Resultado",
+     "ordem": 5
+    }
+   ]
   },
   {
    "id": 8,
@@ -134,7 +267,29 @@
    "requisitosTecnicos": "Formação: Superior completo em Administração ou áreas correlatas;\n Diferencial: Pós Graduação em áreas correlatas.",
    "indicadoresDeResultado": "Acuracidade de saldo de estoque",
    "criteriosDeSucesso": "Resultado: Superar as metas de Produtividade, Monitoria, CMS, Reparo PB, Fornecimento e NPS. Comportamento: Estruturar estudo de problemas e plano de ação com metodologia. Conseguir propor ações de forma coerente e colocalas em prática.",
-   "dataUltimaAtualizacao": null
+   "dataUltimaAtualizacao": null,
+   "competencias": [
+    {
+     "nome": "Liderança",
+     "ordem": 1
+    },
+    {
+     "nome": "Negociação",
+     "ordem": 2
+    },
+    {
+     "nome": "Relacionamento Interpessoal",
+     "ordem": 3
+    },
+    {
+     "nome": "Comunicação",
+     "ordem": 4
+    },
+    {
+     "nome": "Foco em Resultado",
+     "ordem": 5
+    }
+   ]
   },
   {
    "id": 9,
@@ -151,7 +306,29 @@
    "requisitosTecnicos": "Formação: Superior completo em Administração ou áreas correlatas;\n Diferencial: Pós Graduação em áreas correlatas.",
    "indicadoresDeResultado": "Acuracidade de saldo de estoque",
    "criteriosDeSucesso": "Resultado: Superar as metas de Produtividade, Monitoria, CMS, Reparo PB, Fornecimento e NPS. Comportamento: Estruturar estudo de problemas e plano de ação com metodologia. Conseguir propor ações de forma coerente e colocalas em prática.",
-   "dataUltimaAtualizacao": null
+   "dataUltimaAtualizacao": null,
+   "competencias": [
+    {
+     "nome": "Liderança",
+     "ordem": 1
+    },
+    {
+     "nome": "Negociação",
+     "ordem": 2
+    },
+    {
+     "nome": "Relacionamento Interpessoal",
+     "ordem": 3
+    },
+    {
+     "nome": "Comunicação",
+     "ordem": 4
+    },
+    {
+     "nome": "Foco em Resultado",
+     "ordem": 5
+    }
+   ]
   },
   {
    "id": 10,
@@ -168,7 +345,29 @@
    "requisitosTecnicos": "Formação: Superior completo em Administração ou áreas correlatas;\n Diferencial: Pós Graduação em áreas correlatas.",
    "indicadoresDeResultado": "Acuracidade de saldo de estoque",
    "criteriosDeSucesso": "Resultado: Superar as metas de Produtividade, Monitoria, CMS, Reparo PB, Fornecimento e NPS. Comportamento: Estruturar estudo de problemas e plano de ação com metodologia. Conseguir propor ações de forma coerente e colocalas em prática.",
-   "dataUltimaAtualizacao": null
+   "dataUltimaAtualizacao": null,
+   "competencias": [
+    {
+     "nome": "Liderança",
+     "ordem": 1
+    },
+    {
+     "nome": "Negociação",
+     "ordem": 2
+    },
+    {
+     "nome": "Relacionamento Interpessoal",
+     "ordem": 3
+    },
+    {
+     "nome": "Comunicação",
+     "ordem": 4
+    },
+    {
+     "nome": "Foco em Resultado",
+     "ordem": 5
+    }
+   ]
   },
   {
    "id": 11,
@@ -185,7 +384,29 @@
    "requisitosTecnicos": "Formação: Superior completo em Administração ou áreas correlatas;\n Diferencial: Pós Graduação em áreas correlatas.",
    "indicadoresDeResultado": "Entregar soluções eficientes em contato com o cliente. Negociação de ordens de serviços com a rede de prestadores. Gerir todos os sinistros. Monitorar followup dos atendimentos. Criar e sustentar relacionamento com a CIA de Seguros. Superar as metas de Produtividade e NPS.",
    "criteriosDeSucesso": "Resultado: Superar as metas de Produtividade, Monitoria, CMS, Reparo PB, Fornecimento e NPS. Comportamento: Estruturar estudo de problemas e plano de ação com metodologia. Conseguir propor ações de forma coerente e colocalas em prática. Construir PDIs e desenvolver novas Lideranças.",
-   "dataUltimaAtualizacao": null
+   "dataUltimaAtualizacao": null,
+   "competencias": [
+    {
+     "nome": "Liderança",
+     "ordem": 1
+    },
+    {
+     "nome": "Negociação",
+     "ordem": 2
+    },
+    {
+     "nome": "Relacionamento Interpessoal",
+     "ordem": 3
+    },
+    {
+     "nome": "Comunicação",
+     "ordem": 4
+    },
+    {
+     "nome": "Foco em Resultado",
+     "ordem": 5
+    }
+   ]
   },
   {
    "id": 12,
@@ -202,7 +423,25 @@
    "requisitosTecnicos": "Prestar suporte na resolução de problemas de clientes e potenciais clientes, atendendo solicitações e esclarecendo dúvidas por meio de diversos canais de relacionamento;\nApoiar a equipe e a gestão em atividades de baixa complexidade, contribuindo para a organização e o fluxo contínuo de trabalho;\nRegistrar e atualizar informações de todas as interações com clientes, mantendo dados organizados e detalhados sobre reclamações, solicitações ou feedbacks;\nColaborar no tratamento de questões levantadas pelos clientes, auxiliando na busca por soluções e encaminhando demandas mais complexas para os responsáveis adequados;\nParticipar de interações com diferentes áreas da empresa para apoiar na resolução de problemas e identificar oportunidades de melhoria;\nContribuir para o alcance das metas individuais e da equipe, executando suas atividades com atenção e comprometimento, ajudando a promover um atendimento alinhado aos padrões de qualidade da empresa;\nExecutar outras atividades correlatas.",
    "indicadoresDeResultado": "Produtividade. TMA (tempo médio de atendimento). Monitoria de qualidade. Pesquisa de Satisfação",
    "criteriosDeSucesso": "Ser capaz de garantir a excelência na experiência do cliente, resolvendo demandas de forma eficiente e proativa, promovendo satisfação e fidelização.",
-   "dataUltimaAtualizacao": null
+   "dataUltimaAtualizacao": null,
+   "competencias": [
+    {
+     "nome": "Comunicação assertiva",
+     "ordem": 1
+    },
+    {
+     "nome": "Organização",
+     "ordem": 2
+    },
+    {
+     "nome": "Resolução de problemas",
+     "ordem": 3
+    },
+    {
+     "nome": "Perfil Colaborativo",
+     "ordem": 4
+    }
+   ]
   },
   {
    "id": 13,
@@ -219,7 +458,8 @@
    "requisitosTecnicos": "Formação: Ensino Médio Completo.\n Diferencial: Experiência em Call Center e/ou atendimento ao cliente.\n Desejável: Disponibilidade de horários.\n Conhecimento básico em ferramentas do pacote Office.",
    "indicadoresDeResultado": "TMA. Aderência. Absenteísmo. Reparo. Serviço móvel. NPS. Resolutividade. Monitoria. Transferência pesquisa. Reclamação. Web",
    "criteriosDeSucesso": "Ser capaz  de atingir consistentemente as metas relacionadas aos indicadores da função, demonstrando postura profissional, tom de voz adequado, humanização no atendimento e proatividade na resolução de problemas com clientes, pares e demais áreas envolvidas.",
-   "dataUltimaAtualizacao": null
+   "dataUltimaAtualizacao": null,
+   "competencias": []
   },
   {
    "id": 14,
@@ -236,7 +476,41 @@
    "requisitosTecnicos": "Garantir o atendimento dentro dos padrões de qualidade estabelecidos;\nCumprir metas individuais de produtividade e qualidade;\nZelar pela imagem da empresa em cada contato com o cliente;\nManter assiduidade, pontualidade e aderência à jornada de trabalho;\nRegistrar corretamente as interações nos sistemas e seguir os roteiros operacionais;\nContribuir com sugestões para melhoria contínua do atendimento;\nAtingir os indicadores de desempenho definidos pela área;\nExecutar atividades correlatas.",
    "indicadoresDeResultado": "TMA (Tempo Médio de Atendimento). Aderência. Monitoria. NPS (Net Promoter Score)",
    "criteriosDeSucesso": "O sucesso do Atendente de Atendimento BPO é medido pela qualidade percebida no atendimento, pelo cumprimento das metas individuais e pela eficiência no registro e solução das demandas, demonstrando conduta profissional e iniciativa na melhoria dos processos.",
-   "dataUltimaAtualizacao": null
+   "dataUltimaAtualizacao": null,
+   "competencias": [
+    {
+     "nome": "Comunicação Clara",
+     "ordem": 1
+    },
+    {
+     "nome": "Empatia",
+     "ordem": 2
+    },
+    {
+     "nome": "Escuta ativa",
+     "ordem": 3
+    },
+    {
+     "nome": "Adaptabilidade",
+     "ordem": 4
+    },
+    {
+     "nome": "Disciplina",
+     "ordem": 5
+    },
+    {
+     "nome": "Agilidade",
+     "ordem": 6
+    },
+    {
+     "nome": "Orientação por resultados",
+     "ordem": 7
+    },
+    {
+     "nome": "Organização",
+     "ordem": 8
+    }
+   ]
   },
   {
    "id": 15,
@@ -253,7 +527,29 @@
    "requisitosTecnicos": "Prestar atendimento de qualidade aos corretores, contribuindo para sua satisfação e para a eficiência dos processos internos;\nReceber, organizar e responder às solicitações via WhatsApp e portal, garantindo resoluções ágeis e claras;\nAtender acionamentos internos com urgência, evitando reclamações;\nApoiar o time comercial na resolução de problemas e interagir com áreas pares para soluções;\nManter-se atualizado sobre produtos, serviços e processos da empresa. Identificar padrões de atendimento e propor melhorias contínuas;\nRealizar contato com clientes quando necessário, acompanhar resultados diários e executar demais atividades relacionadas ao cargo;\nExecutar outras atividades correlatas.",
    "indicadoresDeResultado": "Quantidade de chamados atendidos.",
    "criteriosDeSucesso": "Cumprir os padrões de tempo médio de atendimento e resolutividade definidos, garantindo solução rápida, comunicação clara e aderência aos processos operacionais.",
-   "dataUltimaAtualizacao": null
+   "dataUltimaAtualizacao": null,
+   "competencias": [
+    {
+     "nome": "Agilidade",
+     "ordem": 1
+    },
+    {
+     "nome": "Organização e proatividade Resolutividade",
+     "ordem": 2
+    },
+    {
+     "nome": "Análise crítica",
+     "ordem": 3
+    },
+    {
+     "nome": "Tomada de decisão",
+     "ordem": 4
+    },
+    {
+     "nome": "Foco no cliente",
+     "ordem": 5
+    }
+   ]
   },
   {
    "id": 16,
@@ -270,7 +566,25 @@
    "requisitosTecnicos": "Formação: Desejável Graduação completa em Administração ou áreas afins;\n Necessário: Experiência prévia em atendimento ao cliente e/ou liderança de equipes.\n Conhecimento básico em ferramentas de CRM e pacote Office.\n Habilidade para lidar com métricas de atendimento, como TMA, NPS e SLA.",
    "indicadoresDeResultado": "TMA. Aderência. Absenteísmo. Reparo. Serviço móvel. NPS. Resolutividade. Monitoria. Transferência pesquisa. Reclamação. WEB",
    "criteriosDeSucesso": "Capacidade de conduzir pessoas a atingirem o resultado das metas estipuladas, gerir conflitos e tomada de decisão para solucionar problemas, garantindo a satisfação do cliente.",
-   "dataUltimaAtualizacao": null
+   "dataUltimaAtualizacao": null,
+   "competencias": [
+    {
+     "nome": "Comunicação assertiva",
+     "ordem": 1
+    },
+    {
+     "nome": "Capacidade de resolução de conflitos",
+     "ordem": 2
+    },
+    {
+     "nome": "Liderança orientada para resultados",
+     "ordem": 3
+    },
+    {
+     "nome": "Organização e planejamento",
+     "ordem": 4
+    }
+   ]
   },
   {
    "id": 17,
@@ -287,7 +601,25 @@
    "requisitosTecnicos": "Formação: Desejável Graduação completa em Administração ou áreas afins.\n Necessário: Experiência consolidada em liderança de equipes de atendimento.\n Conhecimento avançado em ferramentas de CRM, análise de dados e indicadores de performance.\n Habilidade em gestão de projetos e desenvolvimento de pessoas.",
    "indicadoresDeResultado": "TMA. Aderência. Absenteísmo. Reparo. NPS. Resolutividade. Monitoria. Transferência pesquisa. Reclamação. Indicadores referente as ilhas exclusivas, como indicadores de sinistro e/ou whatsapp",
    "criteriosDeSucesso": "Capacidade de entrega dos resultados específicos dessas ilhas. Know how para tratativas de ilhas exclusivas, criticidade diferente.",
-   "dataUltimaAtualizacao": null
+   "dataUltimaAtualizacao": null,
+   "competencias": [
+    {
+     "nome": "Visão estratégica e sistêmica",
+     "ordem": 1
+    },
+    {
+     "nome": "Alta capacidade de liderança e influência",
+     "ordem": 2
+    },
+    {
+     "nome": "Gestão de tempo e definição de prioridades",
+     "ordem": 3
+    },
+    {
+     "nome": "Capacidade de análise crítica e tomada de decisão",
+     "ordem": 4
+    }
+   ]
   },
   {
    "id": 18,
@@ -304,7 +636,29 @@
    "requisitosTecnicos": "Desejável Graduação em Administração, Engenharia de produção ou áreas afins;\n Experiência em liderança;\n Conhecimento prático de Office.",
    "indicadoresDeResultado": "TMA. Absenteísmo. Jornada de Atendimento ao Cliente. Aderência. Monitoria. Reclamação. NPS. Reparo. Resolutividade",
    "criteriosDeSucesso": "Ser capaz de monitorar e garantir a consistência nos indicadores operacionais, assegurando o alinhamento da equipe às metas, à qualidade do atendimento e à execução dos processos conforme padrão.",
-   "dataUltimaAtualizacao": null
+   "dataUltimaAtualizacao": null,
+   "competencias": [
+    {
+     "nome": "Liderança",
+     "ordem": 1
+    },
+    {
+     "nome": "Negociação",
+     "ordem": 2
+    },
+    {
+     "nome": "Relacionamento Interpessoal",
+     "ordem": 3
+    },
+    {
+     "nome": "Comunicação assertiva",
+     "ordem": 4
+    },
+    {
+     "nome": "Foco em Resultado",
+     "ordem": 5
+    }
+   ]
   },
   {
    "id": 19,
@@ -321,7 +675,29 @@
    "requisitosTecnicos": "Desejável Graduação em Administração, Engenharia de produção ou áreas afins;\n Experiência com liderança;\n Conhecimento prático de Office.",
    "indicadoresDeResultado": "CMS. TMA. Absenteísmo. Jornada de Atendimento ao Cliente. Aderência. Monitoria. Reclamação. NPS. Reparo. Resolutividade",
    "criteriosDeSucesso": "Ser capaz de antecipar desvios de performance, implementar melhorias nos processos da área e desenvolver a equipe de líderes com foco em resultados sustentáveis e evolução contínua.",
-   "dataUltimaAtualizacao": null
+   "dataUltimaAtualizacao": null,
+   "competencias": [
+    {
+     "nome": "Liderança",
+     "ordem": 1
+    },
+    {
+     "nome": "Negociação",
+     "ordem": 2
+    },
+    {
+     "nome": "Relacionamento Interpessoal",
+     "ordem": 3
+    },
+    {
+     "nome": "Comunicação assertiva",
+     "ordem": 4
+    },
+    {
+     "nome": "Foco em Resultado",
+     "ordem": 5
+    }
+   ]
   },
   {
    "id": 20,
@@ -338,7 +714,8 @@
    "requisitosTecnicos": "Desejável nível superior completo e pós graduação em áreas correlatas;\n Experiência com liderança;\n Domínio de negociação.",
    "indicadoresDeResultado": "CMS. TMA. Absenteísmo.Aderência. Monitoria. Reclamação. NPS. Reparo. Resolutividade.",
    "criteriosDeSucesso": "Resultado: Superar as metas propostas e melhorar os processos buscando o ganho de produtividade.Comportamento: Estruturar estudo de problemas e plano de ação com metodologia. Conseguir propor ações de forma coerente e coloca-las em prática. Construir PDI's e desenvolver sucessão.",
-   "dataUltimaAtualizacao": null
+   "dataUltimaAtualizacao": null,
+   "competencias": []
   },
   {
    "id": 21,
@@ -355,7 +732,8 @@
    "requisitosTecnicos": "Ensino Médio completo;\n Boa comunicação verbal e escrita, com domínio da língua portuguesa;\n Desejável experiência na área de vendas",
    "indicadoresDeResultado": "Faturamento. Positivação de clientes.Crescimento da base comprante de clientes.",
    "criteriosDeSucesso": "Ser capaz de garantir a excelência na experiência do cliente, resolvendo demandas de forma eficiente e proativa, promovendo satisfação e fidelização.",
-   "dataUltimaAtualizacao": null
+   "dataUltimaAtualizacao": null,
+   "competencias": []
   },
   {
    "id": 22,
@@ -372,7 +750,8 @@
    "requisitosTecnicos": "Ensino Médio Completo;\n Desejável Conhecimento em Técnicas de Vendas e Negociação;\n Domínio de estratégias de vendas, abordagem e fechamento;\n Habilidade em trabalhar com metas comerciais;\n Domínio de Pacote Office e Ferramentas Digitais.",
    "indicadoresDeResultado": "Faturamento. Prospecção de novos clientes. Prospecção de Clientes. Venda. PósVenda e Suporte. Positivação",
    "criteriosDeSucesso": "Ser capaz de proporcionar um atendimento excepcional ao cliente, oferecendo consultoria especializada e soluções eficientes, visando o atingimento das metas de vendas, o crescimento da carteira de clientes e fidelização com rentabilidade sustentável.",
-   "dataUltimaAtualizacao": null
+   "dataUltimaAtualizacao": null,
+   "competencias": []
   },
   {
    "id": 23,
@@ -389,7 +768,8 @@
    "requisitosTecnicos": "Ensino Superior completo ou em andamento;\n Gestão de equipes e liderança;\n Conhecimento intermediário em pacote office;",
    "indicadoresDeResultado": "Faturamento total. Positivação de Clientes. % de devolução. Produtividade da equipe. Conversão de Clientes.NPS.",
    "criteriosDeSucesso": "Alcançar e superar as metas de vendas e faturamento, garantindo a evolução e constância na alta performance da equipe, eficiência nos processos comerciais e a satisfação do cliente.",
-   "dataUltimaAtualizacao": null
+   "dataUltimaAtualizacao": null,
+   "competencias": []
   },
   {
    "id": 24,
@@ -406,7 +786,8 @@
    "requisitosTecnicos": "Ensino Superior em andamento ou finalizado em Administração ou áreas afins;\n Experiencia com Gestão de Pessoas e Processos;\n Experiência com Área Comercial;\n Experiência com ferramentas de Planejamento;\n Conhecimento intermediário ou avançado em Excel.",
    "indicadoresDeResultado": "Faturamento geral dos segmentos de atuação.Faturamento por agrupamento de produtos dos segmentos. MKP.Indicadores de desempenho por segmentos. NPS geral do segmento. Indicadores de devolução. Indicador de representatividade em vendas web. CMV e controle de despesas operacionais de vendas. Indicadores de vendas web autônoma.",
    "criteriosDeSucesso": "Ser capaz de garantir o crescimento estratégico da área, expandindo a base de clientes, elevando a produtividade com uso de tecnologia, afim de entregar o crescimento do segmento de forma sustentável.",
-   "dataUltimaAtualizacao": null
+   "dataUltimaAtualizacao": null,
+   "competencias": []
   },
   {
    "id": 25,
@@ -423,7 +804,41 @@
    "requisitosTecnicos": "Gerenciar equipes, assegurando a execução de metas e a consistência dos resultados;\nPromover o alinhamento estratégico das equipes com os objetivos corporativos;\nDefinir metas de resultados para a área, garantindo a execução eficaz das estratégias estabelecidas;\nImplantar e cultivar a inovação, buscando melhoria contínua nos processos e resultados;\nEstabelecer objetivos estratégicos para a área, com foco no crescimento e desenvolvimento sustentável;\nDesenvolver e implementar planos de crescimento e sucessão para as lideranças da área;\nGarantir a integração dos processos administrativos e comerciais, promovendo sinergia entre as equipes;\nReportar resultados e análises à Vice-Presidência, oferecendo suporte nas decisões estratégicas;\nEstabelecer e manter relacionamento com os demais gerentes, Vice-Presidência e Presidência do grupo;\nExecutar atividades correlatas.",
    "indicadoresDeResultado": "Faturamento geral dos segmentos de atuação.Faturamento por agrupamento de produtos dos segmentos. MKP.Indicadores de desempenho por segmentos. NPS geral do segmento. Indicadores de devolução. Indicador de representatividade em vendas web. CMV e controle de despesas operacionais de vendas. Indicadores de vendas web autônoma.",
    "criteriosDeSucesso": "Alcançar e sustentar as metas anuais de receita e margem da área, com crescimento rentável, previsibilidade do forecast, eficiência operacional e pipeline de sucessão definido, preservando a experiência do cliente conforme os padrões do grupo.",
-   "dataUltimaAtualizacao": null
+   "dataUltimaAtualizacao": null,
+   "competencias": [
+    {
+     "nome": "Liderança e influência",
+     "ordem": 1
+    },
+    {
+     "nome": "Pensamento estratégico",
+     "ordem": 2
+    },
+    {
+     "nome": "Comunicação clara e inspiradora",
+     "ordem": 3
+    },
+    {
+     "nome": "Foco em resultado e performance",
+     "ordem": 4
+    },
+    {
+     "nome": "Planejamento e organização",
+     "ordem": 5
+    },
+    {
+     "nome": "Desenvolvimento de pessoas",
+     "ordem": 6
+    },
+    {
+     "nome": "Tomada de decisão",
+     "ordem": 7
+    },
+    {
+     "nome": "Inovação e melhoria",
+     "ordem": 8
+    }
+   ]
   },
   {
    "id": 26,
@@ -440,7 +855,29 @@
    "requisitosTecnicos": "Ensino médio completo;\n Conhecimento básico no Pacote Offiice.",
    "indicadoresDeResultado": "NPS da Unidade. Auditoria da Unidade. Kaizen registrado da Unidade. Reconhecimento em reuniões.",
    "criteriosDeSucesso": "Ser capaz de demonstrar proatividade, boa comunicação, trabalho em equipe e desenvolver as competências relacionadas às áreas de apoio.",
-   "dataUltimaAtualizacao": null
+   "dataUltimaAtualizacao": null,
+   "competencias": [
+    {
+     "nome": "Organização",
+     "ordem": 1
+    },
+    {
+     "nome": "Adaptabilidade",
+     "ordem": 2
+    },
+    {
+     "nome": "Perfil colaborativo",
+     "ordem": 3
+    },
+    {
+     "nome": "Comunicação assertiva",
+     "ordem": 4
+    },
+    {
+     "nome": "Proatividade",
+     "ordem": 5
+    }
+   ]
   },
   {
    "id": 27,
@@ -457,7 +894,29 @@
    "requisitosTecnicos": "Controlar o fluxo de caixa da unidade e realizar o fechamento diário;\nEmitir notas fiscais e comprovantes de recebimento;\nOrganizar e arquivar documentos financeiros e administrativos;\nAcompanhar despesas e solicitar reembolsos conforme políticas;\nApoiar o gerente da unidade em demandas administrativas;\nAssegurar o cumprimento das normas internas e prazos corporativos;\nExecutar outras atividades correlatas.",
    "indicadoresDeResultado": "Garantir a eficácia na abertura de chamado de notas fiscais;",
    "criteriosDeSucesso": "Garantir o fechamento de caixa diário sem divergências, a emissão correta de notas fiscais e o suporte efetivo à operação, mantendo a organização administrativa e o alinhamento com as áreas corporativas.",
-   "dataUltimaAtualizacao": null
+   "dataUltimaAtualizacao": null,
+   "competencias": [
+    {
+     "nome": "Organização e responsabilidade",
+     "ordem": 1
+    },
+    {
+     "nome": "Atenção a detalhes e controle numérico",
+     "ordem": 2
+    },
+    {
+     "nome": "Agilidade e foco em resultado",
+     "ordem": 3
+    },
+    {
+     "nome": "Comunicação clara e postura profissional",
+     "ordem": 4
+    },
+    {
+     "nome": "Ética e zelo pelo patrimônio da empresa",
+     "ordem": 5
+    }
+   ]
   },
   {
    "id": 28,
@@ -474,7 +933,45 @@
    "requisitosTecnicos": "Ensino médio completo.\n CNH B.\n Não é necessário experiência, fornecemos treinamento e capacitação. Valorizamos se você tiver:\n Experiência de trabalho como vendedor ou cargo similar;\n Histórico de conquistas de cotas de vendas;\n Excelente habilidade de comunicação, capaz de construir relações de confiança.",
    "indicadoresDeResultado": "Atendimento ao Cliente. Avaliação Técnica dos Veículos. Preparação e Planejamento da Instalação. Instalação de Vidros e Peças. Garantia de Qualidade e Conformidade. Resolução de Problemas Técnicos. Acompanhamento e Feedback do Cliente. Produtividade. Qualidade. Faturamento",
    "criteriosDeSucesso": "Ser capaz de realizar instalações de vidros e peças automotivos com alta qualidade e agilidade, garantindo a satisfação do cliente e a eficiência operacional.",
-   "dataUltimaAtualizacao": null
+   "dataUltimaAtualizacao": null,
+   "competencias": [
+    {
+     "nome": "Atendimento ao Cliente",
+     "ordem": 1
+    },
+    {
+     "nome": "Comunicação",
+     "ordem": 2
+    },
+    {
+     "nome": "Planejamento e Organização",
+     "ordem": 3
+    },
+    {
+     "nome": "Foco em Resultados",
+     "ordem": 4
+    },
+    {
+     "nome": "Resolução de Problemas Técnicos",
+     "ordem": 5
+    },
+    {
+     "nome": "Conhecimento Técnico em Instalação de Vidros e Peças Automotivas",
+     "ordem": 6
+    },
+    {
+     "nome": "Atenção aos Detalhes",
+     "ordem": 7
+    },
+    {
+     "nome": "Habilidade em Trabalhar com Ferramentas e Equipamentos Específicos",
+     "ordem": 8
+    },
+    {
+     "nome": "Flexibilidade e Adaptabilidade",
+     "ordem": 9
+    }
+   ]
   },
   {
    "id": 29,
@@ -491,7 +988,37 @@
    "requisitosTecnicos": "Ensino médio completo.\n CNH B.\n Não é necessário experiência, fornecemos treinamento e capacitação.\n Valorizamos se você tiver:\n Experiência de trabalho como vendedor ou cargo similar;\n Histórico de conquistas de cotas de vendas;\n Excelente habilidade de comunicação, capaz de construir relações de confiança.",
    "indicadoresDeResultado": "Avaliação Técnica dos Veículos. Produtividade. Qualidade. Faturamento. Garantia de Qualidade e Conformidade. Resolução de Problemas Técnicos. Acompanhamento e Feedback do Cliente",
    "criteriosDeSucesso": "Ser capaz de realizar instalações de vidros, peças e películas automotivas com alta qualidade e agilidade, garantindo a satisfação do cliente e a eficiência operacional.",
-   "dataUltimaAtualizacao": null
+   "dataUltimaAtualizacao": null,
+   "competencias": [
+    {
+     "nome": "Atendimento ao Cliente",
+     "ordem": 1
+    },
+    {
+     "nome": "Planejamento e Organização",
+     "ordem": 2
+    },
+    {
+     "nome": "Resolução de Problemas",
+     "ordem": 3
+    },
+    {
+     "nome": "Negociação",
+     "ordem": 4
+    },
+    {
+     "nome": "Conhecimento Técnico em Vidros, Peças e Películas Automotivas",
+     "ordem": 5
+    },
+    {
+     "nome": "Habilidade na utilização de Ferramentas e Equipamentos Específicos",
+     "ordem": 6
+    },
+    {
+     "nome": "Flexibilidade e Adaptabilidade",
+     "ordem": 7
+    }
+   ]
   },
   {
    "id": 30,
@@ -508,7 +1035,45 @@
    "requisitosTecnicos": "Ensino médio completo.\n CNH B.\n Não é necessário experiência, fornecemos treinamento e capacitação. Valorizamos se você tiver:\n Experiência de trabalho como vendedor ou cargo similar;\n Histórico de conquistas de cotas de vendas;\n Excelente habilidade de comunicação, capaz de construir relações de confiança.",
    "indicadoresDeResultado": "Assegurar a Qualidade. Bater metas. Garantir Satisfação do cliente. Produtividade. Qualidade. Faturamento. Resolução de Problemas Técnicos.",
    "criteriosDeSucesso": "Ser capaz de realizar instalações de vidros e peças automotivos com alta qualidade e agilidade, garantindo a satisfação do cliente e a eficiência operacional.",
-   "dataUltimaAtualizacao": null
+   "dataUltimaAtualizacao": null,
+   "competencias": [
+    {
+     "nome": "Atendimento ao Cliente",
+     "ordem": 1
+    },
+    {
+     "nome": "Comunicação",
+     "ordem": 2
+    },
+    {
+     "nome": "Planejamento e Organização",
+     "ordem": 3
+    },
+    {
+     "nome": "Foco em Resultados",
+     "ordem": 4
+    },
+    {
+     "nome": "Resolução de Problemas Técnicos",
+     "ordem": 5
+    },
+    {
+     "nome": "Conhecimento Técnico em Instalação de Vidros e Peças Automotivas",
+     "ordem": 6
+    },
+    {
+     "nome": "Atenção aos Detalhes",
+     "ordem": 7
+    },
+    {
+     "nome": "Habilidade em Trabalhar com Ferramentas e Equipamentos Específicos",
+     "ordem": 8
+    },
+    {
+     "nome": "Flexibilidade e Adaptabilidade",
+     "ordem": 9
+    }
+   ]
   },
   {
    "id": 31,
@@ -525,7 +1090,37 @@
    "requisitosTecnicos": "Ensino superior em andamento ou completo em Administração, Gestão ou áreas correlatas;\n Desejável experiência prévia em liderança de equipes;\n Conhecimento básico em indicadores operacionais e processos administrativos;\n Familiaridade com ferramentas de acompanhamento (Excel, Flow, Planner, etc.).",
    "indicadoresDeResultado": "Acuracidade de saldo de estoque",
    "criteriosDeSucesso": "Cumprimento das metas operacionais e de qualidade da unidade, com equipe engajada, treinada e produtiva, garantindo execução padronizada e clientes satisfeitos.",
-   "dataUltimaAtualizacao": null
+   "dataUltimaAtualizacao": null,
+   "competencias": [
+    {
+     "nome": "Liderança e influência positiva",
+     "ordem": 1
+    },
+    {
+     "nome": "Planejamento e organização",
+     "ordem": 2
+    },
+    {
+     "nome": "Comunicação eficaz",
+     "ordem": 3
+    },
+    {
+     "nome": "Capacidade analítica",
+     "ordem": 4
+    },
+    {
+     "nome": "Foco em resultados",
+     "ordem": 5
+    },
+    {
+     "nome": "Resiliência e controle emocional",
+     "ordem": 6
+    },
+    {
+     "nome": "Espírito de equipe",
+     "ordem": 7
+    }
+   ]
   },
   {
    "id": 32,
@@ -542,7 +1137,8 @@
    "requisitosTecnicos": "Graduação em Administração, Gestão ou áreas correlatas;\n Experiência comprovada como líder de unidade ou evidência prévia em gestão no grupo Autoglass;\n Conhecimento em indicadores financeiros e operacionais;\n Domínio de Excel e ferramentas de acompanhamento corporativo;\n Habilidade em liderança e tomada de decisão.",
    "indicadoresDeResultado": "Resultado financeiro da unidade (receita, margem e despesas). Índice de Satisfação do Cliente (NPS / Reclame Aqui). Pontuação no Ranking de Unidades. Auditorias de Qualidade (presenciais e remotas). Aderência operacional e cumprimento de metas. Gestão de horas extras e produtividade da equipe. Taxa de reparo e performance técnica.",
    "criteriosDeSucesso": "Unidade operando com excelência, atingindo as metas de rentabilidade, produtividade, NPS e ranking, com equipe engajada, processos padronizados e auditorias sem não conformidades relevantes.",
-   "dataUltimaAtualizacao": null
+   "dataUltimaAtualizacao": null,
+   "competencias": []
   },
   {
    "id": 33,
@@ -559,7 +1155,29 @@
    "requisitosTecnicos": "Auxiliar na conferência e recebimento de mercadorias;\nArmazenar produtos em local adequado e identificado;\nSeparar e preparar materiais para expedição;\nControlar validade, integridade e condições dos produtos;\nApoiar inventários e controles de movimentação;\nManter o estoque limpo, organizado e conforme padrões da empresa;\nExecutar outras atividades correlatas.",
    "indicadoresDeResultado": "Acuracidade do estoque (%). Tempo médio de separação e expedição. Cumprimento de prazos de atendimento interno. Conformidade nas auditorias e inventários. Organização e conservação da área de trabalho.",
    "criteriosDeSucesso": "Manter o estoque organizado, limpo e atualizado, com entradas e saídas devidamente registradas, contribuindo para a fluidez e eficiência das operações logísticas.",
-   "dataUltimaAtualizacao": null
+   "dataUltimaAtualizacao": null,
+   "competencias": [
+    {
+     "nome": "Organização e disciplina",
+     "ordem": 1
+    },
+    {
+     "nome": "Atenção aos detalhes",
+     "ordem": 2
+    },
+    {
+     "nome": "Agilidade e comprometimento",
+     "ordem": 3
+    },
+    {
+     "nome": "Trabalho em equipe",
+     "ordem": 4
+    },
+    {
+     "nome": "Proatividade e responsabilidade",
+     "ordem": 5
+    }
+   ]
   },
   {
    "id": 34,
@@ -576,7 +1194,33 @@
    "requisitosTecnicos": "Receber, conferir e registrar materiais;\nAnalisar divergências de estoque e propor correções;\nMonitorar processos de armazenagem e distribuição;\nApoiar a execução de inventários e relatórios de acompanhamento;\nColaborar na implementação de melhorias em processos logísticos;\nGarantir a integridade física e organizacional dos materiais;\nCumprir os procedimentos internos de segurança e qualidade;\nExecutar outras atividades correlatas.",
    "indicadoresDeResultado": "Auditoria de qualidade. Auditoria Patrimonial. Auditoria de estoque. Tempo de atendimento",
    "criteriosDeSucesso": "Garantir a acuracidade entre o estoque físico e o sistema, mantendo o almoxarifado sempre organizado e limpo, atendendo às requisições com agilidade e produtividade, além de assegurar o armazenamento adequado dos materiais com segurança e conservação.",
-   "dataUltimaAtualizacao": null
+   "dataUltimaAtualizacao": null,
+   "competencias": [
+    {
+     "nome": "Organização e disciplina operacional",
+     "ordem": 1
+    },
+    {
+     "nome": "Atenção aos detalhes e foco em qualidade",
+     "ordem": 2
+    },
+    {
+     "nome": "Capacidade analítica e raciocínio lógico",
+     "ordem": 3
+    },
+    {
+     "nome": "Proatividade e comprometimento",
+     "ordem": 4
+    },
+    {
+     "nome": "Trabalho em equipe e comunicação clara",
+     "ordem": 5
+    },
+    {
+     "nome": "Responsabilidade e zelo pelo patrimônio da empresa",
+     "ordem": 6
+    }
+   ]
   },
   {
    "id": 35,
@@ -593,7 +1237,33 @@
    "requisitosTecnicos": "Receber, conferir e registrar materiais;\nAnalisar divergências de estoque e propor correções;\nMonitorar processos de armazenagem e distribuição;\nApoiar a execução de inventários e relatórios de acompanhamento;\nColaborar na implementação de melhorias em processos logísticos;\nGarantir a integridade física e organizacional dos materiais;\nCumprir os procedimentos internos de segurança e qualidade;\nExecutar outras atividades correlatas.",
    "indicadoresDeResultado": "Acuracidade de estoque (%). Número de divergências identificadas e tratadas. Cumprimento de prazos em inventários e conferências. Organização e conformidade do estoque (auditorias). Redução de perdas, avarias e retrabalhos. Nível de atendimento logístico às demandas das unidades.",
    "criteriosDeSucesso": "Garantir estoques acurados e controlados, com redução de divergências e retrabalhos, execução precisa de inventários e confiabilidade total nas informações logísticas, contribuindo para a eficiência operacional e financeira da unidade.",
-   "dataUltimaAtualizacao": null
+   "dataUltimaAtualizacao": null,
+   "competencias": [
+    {
+     "nome": "Organização e disciplina operacional",
+     "ordem": 1
+    },
+    {
+     "nome": "Atenção aos detalhes e foco em qualidade",
+     "ordem": 2
+    },
+    {
+     "nome": "Capacidade analítica e raciocínio lógico",
+     "ordem": 3
+    },
+    {
+     "nome": "Proatividade e comprometimento",
+     "ordem": 4
+    },
+    {
+     "nome": "Trabalho em equipe e comunicação clara",
+     "ordem": 5
+    },
+    {
+     "nome": "Responsabilidade e zelo pelo patrimônio da empresa",
+     "ordem": 6
+    }
+   ]
   },
   {
    "id": 36,
@@ -610,7 +1280,8 @@
    "requisitosTecnicos": null,
    "indicadoresDeResultado": "Auditoria de qualidade. Auditoria Patrimonial. Auditoria de estoque. Tempo de atendimento.",
    "criteriosDeSucesso": "Garantir a acuracidade entre o estoque físico e o sistema, mantendo o almoxarifado sempre organizado e limpo, atendendo às requisições com agilidade e produtividade, além de assegurar o armazenamento adequado dos materiais com segurança e conservação.",
-   "dataUltimaAtualizacao": null
+   "dataUltimaAtualizacao": null,
+   "competencias": []
   },
   {
    "id": 37,
@@ -627,7 +1298,8 @@
    "requisitosTecnicos": "Ensino médio completo, sendo desejável curso técnico ou graduação em Logística ou áreas afins;\n Experiência de 6 meses a 1 ano na área de estoque ou almoxarifado;\n Experiência na utilização de sistema WMS;\n Noções de informática;\n Desejável conhecimento básico em peças automotivas;\n Desejável curso de operação de empilhadeira;\n Desejável experiência em liderança de equipes.",
    "indicadoresDeResultado": "Conformidade em auditoria de estoque",
    "criteriosDeSucesso": "Garantir que o estoque esteja correto, organizado e seguro, assegurando que a loja e as instalações recebam o material certo, no momento certo, sem perdas ou retrabalhos, e que os operadores de estoque executem as rotinas conforme os procedimentos estabelecidos.",
-   "dataUltimaAtualizacao": null
+   "dataUltimaAtualizacao": null,
+   "competencias": []
   },
   {
    "id": 38,
@@ -644,7 +1316,8 @@
    "requisitosTecnicos": "Ensino fundamental completo;\n Desejável experiência em transporte ou logística.",
    "indicadoresDeResultado": "% de entregas realizadas sem avarias ou divergências. Cumprimento de prazos de entrega. Organização e conservação do veículo. Número de ocorrências ou retrabalhos por falha operacional",
    "criteriosDeSucesso": "Entregas realizadas com precisão, veículos organizados e apoio eficiente ao motorista.",
-   "dataUltimaAtualizacao": null
+   "dataUltimaAtualizacao": null,
+   "competencias": []
   },
   {
    "id": 39,
@@ -661,7 +1334,8 @@
    "requisitosTecnicos": "Ensino fundamental completo.\n Carteira Nacional de Habilitação categoria B ou superior.\n Desejável experiência prévia em transporte de cargas.\n Conhecimento básico em manutenção preventiva de veículos.\n Prática em rotas urbanas e interestaduais.",
    "indicadoresDeResultado": "Cumprimento do cronograma de entregas (%). Índice de entregas sem avarias ou devoluções (%). Controle de consumo de combustível e manutenção preventiva. Pontualidade nas coletas e entregas. Satisfação dos clientes internos e externos. Cumprimento das normas de segurança e direção defensiva.",
    "criteriosDeSucesso": "Realizar entregas com pontualidade e segurança, assegurando a integridade da carga, o bom estado do veículo e a satisfação dos clientes atendidos.",
-   "dataUltimaAtualizacao": null
+   "dataUltimaAtualizacao": null,
+   "competencias": []
   }
  ],
  "trilhas": [

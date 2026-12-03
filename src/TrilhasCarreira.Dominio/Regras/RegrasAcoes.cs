@@ -7,7 +7,7 @@ public enum TagAcao
 {
     /// <summary>Cargo sem trilha vinculada: o cargo está cadastrado, mas não aparece em nenhuma trilha ativa (pendência de construção de trilha).</summary>
     SemTrilha,
-    /// <summary>Falta área, setor, família, CBO ou algum campo da ficha.</summary>
+    /// <summary>Falta área, setor, família, CBO, competências ou algum campo da ficha.</summary>
     CadastroIncompleto,
     /// <summary>Última atualização aprovada há mais de N meses (RN05) ou sem data.</summary>
     Desatualizado
@@ -59,7 +59,9 @@ public static class RegrasAcoes
             ("Indicadores de resultado", c.IndicadoresDeResultado),
             ("Critérios de sucesso", c.CriteriosDeSucesso)
         };
-        return campos.Where(x => string.IsNullOrWhiteSpace(x.Valor)).Select(x => x.Nome).ToList();
+        var faltantes = campos.Where(x => string.IsNullOrWhiteSpace(x.Valor)).Select(x => x.Nome).ToList();
+        if (c.Competencias.Count == 0) faltantes.Add("Competências");
+        return faltantes;
     }
 
     public static string Rotulo(this TagAcao tag) => tag switch

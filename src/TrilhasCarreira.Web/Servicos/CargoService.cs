@@ -32,6 +32,7 @@ public class CargoService
         else if (d.Titulo.Trim().Length > 150) erros.Add("O título pode ter até 150 caracteres.");
         if (d.Cbo?.Trim().Length > 20) erros.Add("O CBO pode ter até 20 caracteres.");
         if (d.SalarioBase is < 0) erros.Add("O salário-base não pode ser negativo.");
+        if (d.Competencias.Any(c => c.Length > 150)) erros.Add("Cada competência pode ter até 150 caracteres.");
         return erros;
     }
 
@@ -174,12 +175,15 @@ public class CargoService
             ("Descrição sumária", atual.DescricaoSumaria, proposto.DescricaoSumaria),
             ("Atividades e responsabilidades", atual.AtividadesResponsabilidades, proposto.AtividadesResponsabilidades),
             ("Processos da área", atual.ProcessosDaArea, proposto.ProcessosDaArea),
+            ("Competências", Linhas(atual.Competencias), Linhas(proposto.Competencias)),
             ("Requisitos técnicos", atual.RequisitosTecnicos, proposto.RequisitosTecnicos),
             ("Indicadores de resultado", atual.IndicadoresDeResultado, proposto.IndicadoresDeResultado),
             ("Critérios de sucesso", atual.CriteriosDeSucesso, proposto.CriteriosDeSucesso)
         };
         return lista.Where(x => Normalizar(x.Item2) != Normalizar(x.Item3)).ToList();
     }
+
+    private static string? Linhas(List<string> itens) => itens.Count == 0 ? null : string.Join("\n", itens);
 
     private static string Normalizar(string? s) => (s ?? string.Empty).Trim();
 }

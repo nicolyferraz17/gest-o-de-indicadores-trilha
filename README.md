@@ -64,9 +64,10 @@ database/                                  Scripts SQL de estrutura e carga inic
 ## Regras de negócio implementadas
 
 - **Cargo sem trilha vinculada**: o cargo está cadastrado, mas não aparece em nenhuma trilha ativa (pendência de construção de trilha). Vem das etapas cadastradas em "Cadastre uma trilha".
-- **Cadastro incompleto**: falta área, setor, família, CBO ou algum campo de texto da ficha. A dica da tag mostra o que falta.
+- **Cadastro incompleto**: falta área, setor, família, CBO, competências ou algum campo de texto da ficha. A dica da tag mostra o que falta.
 - **Desatualizado**: a última atualização aprovada tem mais de `RegrasAcoes:MesesParaDesatualizado` meses (padrão 12, RN05) ou não tem data.
 - **Fluxo de revisão (RN04)**: criar ou alterar um cargo gera uma revisão (rascunho → aguardando aprovação → aprovada ou reprovada). A ficha publicada só muda quando o RH Admin aprova, e a data da última atualização passa a ser o dia da aprovação. Só há uma revisão em andamento por cargo.
+- **Competências**: cada cargo tem sua lista de competências (tabela `cargo_competencias`), editada no formulário do cargo, uma por linha. Elas fazem parte da ficha: entram na revisão, aparecem na comparação da aprovação e são excluídas junto com o cargo.
 - **Exclusão lógica**: cargos e trilhas excluídos saem das telas e dos indicadores, mas ficam no banco. Um cargo que está numa trilha não pode ser excluído.
 - **Regra salarial (RN06)**: ao salvar uma trilha, a tela avisa quando um passo leva a um cargo com salário-base menor (esse passo não aparecerá para o colaborador). O salário-base nunca aparece fora das telas do RH.
 
