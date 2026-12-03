@@ -64,7 +64,7 @@ database/                                  Scripts SQL de estrutura e carga inic
 ## Regras de negócio implementadas
 
 - **Cargo sem trilha vinculada**: o cargo está cadastrado, mas não aparece em nenhuma trilha ativa (pendência de construção de trilha). Vem das etapas cadastradas em "Cadastre uma trilha".
-- **Cadastro incompleto**: falta área, setor, família, CBO, competências ou algum campo de texto da ficha. A dica da tag mostra o que falta.
+- **Cadastro incompleto**: falta área, setor, CBO, competências ou algum campo de texto da ficha. A dica da tag mostra o que falta.
 - **Desatualizado**: a última atualização aprovada tem mais de `RegrasAcoes:MesesParaDesatualizado` meses (padrão 12, RN05) ou não tem data.
 - **Fluxo de revisão (RN04)**: criar ou alterar um cargo gera uma revisão (rascunho → aguardando aprovação → aprovada ou reprovada). A ficha publicada só muda quando o RH Admin aprova, e a data da última atualização passa a ser o dia da aprovação. Só há uma revisão em andamento por cargo.
 - **Competências**: cada cargo tem sua lista de competências (tabela `cargo_competencias`), editada no formulário do cargo, uma por linha. Elas fazem parte da ficha: entram na revisão, aparecem na comparação da aprovação e são excluídas junto com o cargo.
@@ -95,8 +95,16 @@ database/                                  Scripts SQL de estrutura e carga inic
 6. **Testes automatizados** do domínio e dos serviços.
 7. **Hospedagem**: o `Dockerfile` gera a imagem para Azure App Service ou servidor interno. Fora do ambiente Development a aplicação exige o SSO (item 1).
 
+## Base de dados inicial
+
+A carga inicial (`database/002_carga_inicial.sql` e o modo de demonstração) vem da **base final do RH, Planilha_Mor_1.xlsx**: 39 cargos com área, setor, CBO, salário-base, textos da ficha e competências. Como inclui salário-base, **o repositório deve ser privado**. A coluna "Remuneração Meta Batida" não é usada pela aplicação. A base final não tem a coluna de família de cargos; o campo ficou opcional.
+
 ## Pontos para validar com o RH
 
-- A ordem dos cargos nas 6 trilhas da carga inicial é uma proposta baseada na planilha.
-- Cargos fora das trilhas da carga inicial (aparecem em "Cargos sem trilha"): Analista Tec de Sinistro I, Analista de Atendimento, Vendedor Técnico Película, Agente de Atendimento BPO, Auxiliar Atendimento Cliente e Operador de Estoque Engenharia.
-- A coluna CBO da planilha traz um dígito ou #N/A, não o código CBO de 6 dígitos.
+- A ordem dos cargos nas 6 trilhas da carga inicial é uma proposta.
+- Cargos fora das trilhas (aparecem em "Cargos sem trilha"): Analista Tec de Sinistro I, Auxiliar Atendimento Cliente, Agente de Atendimento BPO, Analista de Atendimento, Vendedor Tecnico Pelicula e Operador de Estoque Engenharia.
+- 12 cargos sem competências na base (#REF!): Assistente de Sinistro, Agente de Atendimento, Coordenador de Atendimento, Agente de Televendas, Consultor Comercial, Supervisor de Vendas, Gerente de Vendas, Gerente de Unidade, Operador de Estoque Engenharia, Estoquista, Ajudante de Motorista e Motorista.
+- Sem salário-base válido: Operador de Estoque II (#N/A), Ajudante de Motorista e Motorista (0).
+- Passos com salário-base menor que o cargo anterior (pela regra RN06, não aparecerão para o colaborador): Assistente de Sinistro → Analista de Sinistros I → Analista de Sinistros II; Auxiliar Adm Unidade → Assistente Adm Unidade; Vendedor Tecnico II → Lider de Unidade; Supervisor de Vendas → Gerente de Vendas.
+- A área aparece escrita de formas diferentes ("Operacoes Assistencia" e "Operações Assistência").
+- A coluna "Data de Ultima Atualização" está vazia: todos os cargos aparecem como "Desatualizado" até a primeira aprovação.

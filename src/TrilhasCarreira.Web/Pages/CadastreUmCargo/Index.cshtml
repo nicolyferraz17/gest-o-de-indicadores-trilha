@@ -38,7 +38,7 @@
                 <tr>
                     <th>Cargo</th>
                     <th>Área</th>
-                    <th>Família</th>
+                    <th>Setor</th>
                     <th>Competências</th>
                     <th>Situação</th>
                     <th>Última atualização</th>
@@ -55,7 +55,7 @@
                     <tr>
                         <td class="forte">@c.Titulo</td>
                         <td class="secundario">@(c.Area ?? "—")</td>
-                        <td class="secundario">@(c.Familia ?? "—")</td>
+                        <td class="secundario">@(c.Setor ?? "—")</td>
                         <td class="@(c.Competencias.Count == 0 ? "texto-perigo" : "")" title="@string.Join(", ", c.Competencias.OrderBy(x => x.Ordem).Select(x => x.Nome))">@(c.Competencias.Count == 0 ? "Nenhuma" : c.Competencias.Count.ToString())</td>
                         <td>
                             @if (!c.Publicado) { <span class="tag tag-alerta">Aguardando 1ª aprovação</span> }

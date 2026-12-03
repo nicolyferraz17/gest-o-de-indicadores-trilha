@@ -7,7 +7,7 @@ public enum TagAcao
 {
     /// <summary>Cargo sem trilha vinculada: o cargo está cadastrado, mas não aparece em nenhuma trilha ativa (pendência de construção de trilha).</summary>
     SemTrilha,
-    /// <summary>Falta área, setor, família, CBO, competências ou algum campo da ficha.</summary>
+    /// <summary>Falta área, setor, CBO, competências ou algum campo da ficha.</summary>
     CadastroIncompleto,
     /// <summary>Última atualização aprovada há mais de N meses (RN05) ou sem data.</summary>
     Desatualizado
@@ -49,7 +49,6 @@ public static class RegrasAcoes
         {
             ("Área", c.Area),
             ("Setor", c.Setor),
-            ("Família de cargos", c.Familia),
             ("CBO", c.Cbo),
             ("Missão do cargo", c.MissaoDoCargo),
             ("Descrição sumária", c.DescricaoSumaria),

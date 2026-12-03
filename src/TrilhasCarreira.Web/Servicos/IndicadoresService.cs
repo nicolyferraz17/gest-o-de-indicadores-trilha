@@ -18,7 +18,7 @@ public record PainelIndicadores(
     IReadOnlyList<ContagemPorItem> CargosMaisFavoritados,
     int DiasCargosMaisVistos);
 
-public record CargoSemTrilha(int Id, string Titulo, string? Area, string? Familia, int Colaboradores);
+public record CargoSemTrilha(int Id, string Titulo, string? Area, string? Setor, int Colaboradores);
 
 public class IndicadoresService
 {
@@ -71,7 +71,7 @@ public class IndicadoresService
         var porCargo = (await _consultas.ColaboradoresPorCargoAsync(int.MaxValue, ct)).ToDictionary(x => x.Id, x => x.Quantidade);
         return (await _cargos.ListarAtivosAsync(ct))
             .Where(c => c.Publicado && !Dominio.Regras.RegrasAcoes.EstaEmTrilha(c.Id, trilhas))
-            .Select(c => new CargoSemTrilha(c.Id, c.Titulo, c.Area, c.Familia, porCargo.GetValueOrDefault(c.Id)))
+            .Select(c => new CargoSemTrilha(c.Id, c.Titulo, c.Area, c.Setor, porCargo.GetValueOrDefault(c.Id)))
             .OrderBy(c => c.Titulo)
             .ToList();
     }
