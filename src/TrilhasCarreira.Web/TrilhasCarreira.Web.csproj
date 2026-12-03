@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>TrilhasCarreira.Web</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TrilhasCarreira.Dominio\TrilhasCarreira.Dominio.csproj" />
+    <ProjectReference Include="..\TrilhasCarreira.Infraestrutura.Postgres\TrilhasCarreira.Infraestrutura.Postgres.csproj" />
+    <ProjectReference Include="..\TrilhasCarreira.Infraestrutura.Memoria\TrilhasCarreira.Infraestrutura.Memoria.csproj" />
+  </ItemGroup>
+
+</Project>

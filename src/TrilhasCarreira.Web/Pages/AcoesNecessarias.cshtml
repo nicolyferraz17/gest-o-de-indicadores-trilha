@@ -1,0 +1,103 @@
+@page
+@model AcoesNecessariasModel
+@{
+    ViewData["Title"] = "Ações necessárias";
+    ViewData["MenuAtivo"] = "Indicadores";
+    TagAcao?[] filtros = { null, TagAcao.SemTrilha, TagAcao.CadastroIncompleto, TagAcao.Desatualizado };
+}
+
+<div class="cabecalho">
+    <nav class="breadcrumb" aria-label="Caminho"><a href="/">Início</a> / <a href="/Indicadores">Indicadores</a> / Ações necessárias</nav>
+    <div class="titulo-linha">
+        <h1>Ações necessárias</h1>
+        <span class="badge">Perfil RH</span>
+    </div>
+    <p class="subtitulo">Cargos que precisam de uma ação do RH. Um cargo pode ter mais de uma tag. <a href="/Revisoes">Ver revisões aguardando aprovação</a></p>
+</div>
+
+<div class="legenda">
+    <div class="cartao cartao-compacto">
+        <span class="@TagAcao.SemTrilha.Css()">Cargo sem trilha vinculada</span>
+        <span>Pendência de construção de trilha: o cargo está cadastrado, mas ainda não existe trilha para ele. Construa a trilha em Cadastre uma trilha.</span>
+    </div>
+    <div class="cartao cartao-compacto">
+        <span class="@TagAcao.CadastroIncompleto.Css()">Cadastro incompleto</span>
+        <span>Falta área, setor, família, CBO ou algum campo da ficha. Complete o cadastro do cargo.</span>
+    </div>
+    <div class="cartao cartao-compacto">
+        <span class="@TagAcao.Desatualizado.Css()">Desatualizado</span>
+        <span>Última atualização há mais de 12 meses ou sem data registrada. Revise a ficha.</span>
+    </div>
+</div>
+
+<section class="cartao cartao-tabela">
+    <div class="tabela-topo">
+        <div>
+            <h2>Cargos com ações pendentes</h2>
+            <span class="contagem">Mostrando @Model.Resultado.Itens.Count de @Model.Resultado.TotalFiltrado itens</span>
+        </div>
+        <div class="filtros" role="group" aria-label="Filtrar por tag">
+            @foreach (var f in filtros)
+            {
+                var ativo = f == Model.Tag;
+                <a class="botao-filtro @(ativo ? "ativo" : "")" aria-current="@(ativo ? "true" : null)"
+                   asp-page="/AcoesNecessarias" asp-route-tag="@f">@(f?.Rotulo() ?? "Todas") (@Model.Resultado.Resumo.Contagem(f))</a>
+            }
+        </div>
+    </div>
+
+    <div class="tabela-rolagem">
+        <table>
+            <thead>
+                <tr>
+                    <th>Cargo</th>
+                    <th>Área</th>
+                    <th>Última atualização</th>
+                    <th>Ações necessárias</th>
+                    <th class="direita">Ação</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Resultado.Itens.Count == 0)
+                {
+                    <tr><td colspan="5" class="vazio">Nenhum cargo com esta tag.</td></tr>
+                }
+                @foreach (var item in Model.Resultado.Itens)
+                {
+                    <tr>
+                        <td class="forte">@item.Cargo</td>
+                        <td class="secundario">@(item.Area ?? "Sem área")</td>
+                        <td class="@(item.DataUltimaAtualizacao is null ? "texto-perigo" : "")">@Visual.Data(item.DataUltimaAtualizacao)</td>
+                        <td>
+                            <div class="tags">
+                                @foreach (var t in item.Tags)
+                                {
+                                    <span class="@t.Css()" title="@(t == TagAcao.CadastroIncompleto ? "Falta: " + string.Join(", ", item.CamposFaltantes) : null)">@t.Rotulo()</span>
+                                }
+                                @if (item.RevisaoEmAndamento is { } st)
+                                {
+                                    <span class="badge">Revisão: @st.Texto()</span>
+                                }
+                            </div>
+                        </td>
+                        <td class="direita">
+                            <a class="link-acao" asp-page="/CadastreUmCargo/Editar" asp-route-id="@item.CargoId"
+                               asp-route-origem="acoes" asp-route-tag="@Model.Tag" asp-route-pagina="@Model.Resultado.Pagina">Revisar cargo</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="tabela-rodape">
+        <a href="/Indicadores" class="link-acao">Voltar aos indicadores</a>
+        <nav class="paginacao" aria-label="Páginas">
+            @for (var p = 1; p <= Model.Resultado.TotalPaginas; p++)
+            {
+                <a class="pagina @(p == Model.Resultado.Pagina ? "ativo" : "")" aria-current="@(p == Model.Resultado.Pagina ? "page" : null)"
+                   aria-label="Página @p" asp-page="/AcoesNecessarias" asp-route-tag="@Model.Tag" asp-route-pagina="@p">@p</a>
+            }
+        </nav>
+    </div>
+</section>

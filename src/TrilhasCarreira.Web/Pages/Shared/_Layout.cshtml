@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] · Trilhas de carreira</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    @{
+        var ativo = ViewData["MenuAtivo"] as string;
+        // Href nulo = tela do colaborador, fora do escopo deste projeto por enquanto.
+        var menu = new (string Rotulo, string? Href, string Icone)[]
+        {
+            ("Perfil", null, "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6"),
+            ("Possíveis trilhas", null, "M6 20c0-6 12-4 12-10a4 4 0 0 0-8 0"),
+            ("Cadastre um cargo", "/CadastreUmCargo", "M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"),
+            ("Cadastre uma trilha", "/CadastreUmaTrilha", "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"),
+            ("Indicadores", "/Indicadores", "M5 20V12M12 20V5M19 20v-6")
+        };
+    }
+    <div class="pagina-app">
+        <header class="navbar">
+            <span class="navbar-divisor">|</span>
+            <span class="navbar-titulo">Trilhas de carreira</span>
+        </header>
+
+        <div class="corpo">
+            <nav class="menu-lateral" aria-label="Menu">
+                @foreach (var item in menu)
+                {
+                    var atual = item.Rotulo == ativo;
+                    var icone = $"<svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"{item.Icone}\" /></svg>";
+                    if (item.Href is null)
+                    {
+                        <span class="menu-item desabilitado" title="Tela do colaborador, ainda não construída">@Html.Raw(icone) @item.Rotulo</span>
+                    }
+                    else
+                    {
+                        <a href="@item.Href" class="menu-item @(atual ? "ativo" : "")" aria-current="@(atual ? "page" : null)">@Html.Raw(icone) @item.Rotulo</a>
+                    }
+                }
+            </nav>
+
+            <main class="conteudo">
+                @if (TempData["Mensagem"] is string mensagem)
+                {
+                    <div class="alerta-sucesso" role="status">@mensagem</div>
+                }
+                @if (TempData["Avisos"] is string avisos && !string.IsNullOrEmpty(avisos))
+                {
+                    <div class="alerta alerta-aviso" role="status">
+                        Atenção à regra salarial:
+                        <ul>@foreach (var a in avisos.Split('\n')) { <li>@a</li> }</ul>
+                    </div>
+                }
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+</body>
+</html>

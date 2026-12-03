@@ -1,0 +1,69 @@
+@page
+@model TrilhasCarreira.Web.Pages.CadastreUmaTrilha.EditarModel
+@{
+    var titulo = Model.Novo ? "Cadastrar trilha" : $"Editar trilha: {Model.Nome}";
+    ViewData["Title"] = titulo;
+    ViewData["MenuAtivo"] = "Cadastre uma trilha";
+}
+
+<div class="cabecalho">
+    <nav class="breadcrumb" aria-label="Caminho"><a href="/">Início</a> / <a href="/CadastreUmaTrilha">Cadastre uma trilha</a> / @(Model.Novo ? "Nova trilha" : "Editar")</nav>
+    <div class="titulo-linha">
+        <h1>@titulo</h1>
+        <span class="badge">Perfil RH</span>
+    </div>
+    <p class="subtitulo">Monte a sequência de cargos, do cargo de entrada até o último. Cargos que não estão em nenhuma trilha aparecem em "Cargos sem trilha".</p>
+</div>
+
+<partial name="_Erros" model="Model.Erros" />
+
+<form method="post" class="cartao formulario" asp-route-id="@Model.Id">
+    <fieldset>
+        <legend>Dados da trilha</legend>
+        <div class="grade-campos">
+            <label>Nome da trilha<input asp-for="Nome" maxlength="150" /></label>
+            <label>Área<input asp-for="Area" /></label>
+        </div>
+        <label>Descrição <span class="dica">Opcional. Explique em linguagem simples para quem é esta trilha.</span><textarea asp-for="Descricao" rows="2"></textarea></label>
+    </fieldset>
+
+    <fieldset>
+        <legend>Etapas da trilha</legend>
+        @if (Model.Etapas.Count == 0)
+        {
+            <p class="sem-dados">Nenhum cargo na trilha ainda. Adicione o cargo de entrada abaixo.</p>
+        }
+        <div class="etapas">
+            @for (var i = 0; i < Model.Etapas.Count; i++)
+            {
+                var e = Model.Etapas[i];
+                <div class="etapa">
+                    <label><span class="visualmente-oculto">Posição de @Model.NomesCargo.GetValueOrDefault(e.CargoId)</span>
+                        <input type="number" min="1" name="Etapas[@i].Ordem" value="@e.Ordem" />
+                    </label>
+                    <span class="forte">@Model.NomesCargo.GetValueOrDefault(e.CargoId, "Cargo excluído")</span>
+                    <label class="checkbox"><input type="checkbox" name="Etapas[@i].Remover" value="true" /> Remover</label>
+                    <input type="hidden" name="Etapas[@i].CargoId" value="@e.CargoId" />
+                </div>
+            }
+        </div>
+        @if (Model.Etapas.Count > 0)
+        {
+            <div><button type="submit" class="botao botao-secundario" asp-page-handler="Reordenar">Aplicar ordem e remoções</button></div>
+        }
+        <div class="adicionar-etapa">
+            <label>Adicionar cargo ao fim da trilha
+                <select asp-for="NovoCargoId" asp-items="Model.OpcoesCargo"><option value="">Escolha um cargo</option></select>
+            </label>
+            <button type="submit" class="botao botao-contorno" asp-page-handler="Adicionar">Adicionar etapa</button>
+        </div>
+    </fieldset>
+
+    <div class="rodape-form">
+        <a class="link-acao" href="/CadastreUmaTrilha">Voltar à lista</a>
+        <div class="botoes">
+            <a class="botao botao-secundario" href="/CadastreUmaTrilha">Cancelar</a>
+            <button type="submit" class="botao botao-primario" asp-page-handler="Salvar">Salvar trilha</button>
+        </div>
+    </div>
+</form>

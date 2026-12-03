@@ -1,0 +1,30 @@
+@model DadosCargo
+@* Campos da ficha do cargo. Use com <partial name="_CamposCargo" for="Dados" /> para manter o prefixo dos nomes. *@
+<fieldset>
+    <legend>Identificação</legend>
+    <div class="grade-campos">
+        <label>Título do cargo<input asp-for="Titulo" maxlength="150" required /></label>
+        <label>Área<input asp-for="Area" /></label>
+        <label>Setor<input asp-for="Setor" /></label>
+        <label>Família de cargos (agrupamento)<input asp-for="Familia" /></label>
+        <label>CBO<input asp-for="Cbo" maxlength="20" /></label>
+        <label>Salário-base <span class="dica">Só o RH vê. Define quais passos aparecem na trilha.</span><input asp-for="SalarioBase" type="number" step="0.01" min="0" /></label>
+        <label>Data da última atualização<input value="@(ViewData["DataAtualizacao"] ?? "Sem data registrada")" readonly /></label>
+        <label class="checkbox"><input asp-for="Lideranca" /> Cargo de liderança</label>
+    </div>
+</fieldset>
+
+<fieldset>
+    <legend>O que o cargo faz</legend>
+    <label>Missão do cargo<textarea asp-for="MissaoDoCargo" rows="3"></textarea></label>
+    <label>Descrição sumária<textarea asp-for="DescricaoSumaria" rows="3"></textarea></label>
+    <label>Atividades e responsabilidades<textarea asp-for="AtividadesResponsabilidades" rows="5"></textarea></label>
+    <label>Processos da área<textarea asp-for="ProcessosDaArea" rows="2"></textarea></label>
+</fieldset>
+
+<fieldset>
+    <legend>Requisitos e resultados</legend>
+    <label>Requisitos técnicos<textarea asp-for="RequisitosTecnicos" rows="4"></textarea></label>
+    <label>Indicadores de resultado<textarea asp-for="IndicadoresDeResultado" rows="2"></textarea></label>
+    <label>Critérios de sucesso<textarea asp-for="CriteriosDeSucesso" rows="3"></textarea></label>
+</fieldset>

@@ -1,0 +1,54 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: trilhas
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Compilar
+        run: dotnet build TrilhasCarreira.sln -c Release
+
+      - name: Testar os scripts do banco
+        env:
+          PGPASSWORD: postgres
+        run: |
+          psql -h localhost -U postgres -d trilhas -v ON_ERROR_STOP=1 -f database/001_estrutura.sql
+          psql -h localhost -U postgres -d trilhas -v ON_ERROR_STOP=1 -f database/002_carga_inicial.sql
+          psql -h localhost -U postgres -d trilhas -tc "SELECT count(*) FROM cargos"
+
+      - name: Abrir as telas com o banco PostgreSQL
+        env:
+          ASPNETCORE_ENVIRONMENT: Development
+          ASPNETCORE_URLS: http://localhost:5080
+          Banco__Provedor: Postgres
+          ConnectionStrings__Trilhas: Host=localhost;Database=trilhas;Username=postgres;Password=postgres
+        run: |
+          dotnet run --project src/TrilhasCarreira.Web -c Release --no-build &
+          for i in $(seq 1 30); do curl -sf http://localhost:5080/Indicadores > /dev/null && break; sleep 2; done
+          for p in /Indicadores /AcoesNecessarias /CargosSemTrilha /CadastreUmCargo /CadastreUmaTrilha /Revisoes /api/acoes-necessarias/resumo; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:5080$p")
+            echo "$code $p"
+            test "$code" = "200"
+          done

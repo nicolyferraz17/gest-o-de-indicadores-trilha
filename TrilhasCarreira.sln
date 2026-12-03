@@ -1,0 +1,48 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{FDFFB206-4B62-4685-B223-8261794A5A80}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TrilhasCarreira.Dominio", "src\TrilhasCarreira.Dominio\TrilhasCarreira.Dominio.csproj", "{12EBA5C5-F7B4-487E-B6AD-11F6D6FC015D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TrilhasCarreira.Infraestrutura.Memoria", "src\TrilhasCarreira.Infraestrutura.Memoria\TrilhasCarreira.Infraestrutura.Memoria.csproj", "{EE5AE083-1C1D-4246-AD43-838F9FEABCAB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TrilhasCarreira.Infraestrutura.Postgres", "src\TrilhasCarreira.Infraestrutura.Postgres\TrilhasCarreira.Infraestrutura.Postgres.csproj", "{29ADC303-F297-4EE4-B1F8-9B5A00D18A2E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TrilhasCarreira.Web", "src\TrilhasCarreira.Web\TrilhasCarreira.Web.csproj", "{2A7CDE41-3F97-42DC-B5AC-2FA56186065D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{12EBA5C5-F7B4-487E-B6AD-11F6D6FC015D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{12EBA5C5-F7B4-487E-B6AD-11F6D6FC015D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{12EBA5C5-F7B4-487E-B6AD-11F6D6FC015D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{12EBA5C5-F7B4-487E-B6AD-11F6D6FC015D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EE5AE083-1C1D-4246-AD43-838F9FEABCAB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EE5AE083-1C1D-4246-AD43-838F9FEABCAB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EE5AE083-1C1D-4246-AD43-838F9FEABCAB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EE5AE083-1C1D-4246-AD43-838F9FEABCAB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{29ADC303-F297-4EE4-B1F8-9B5A00D18A2E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{29ADC303-F297-4EE4-B1F8-9B5A00D18A2E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{29ADC303-F297-4EE4-B1F8-9B5A00D18A2E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{29ADC303-F297-4EE4-B1F8-9B5A00D18A2E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2A7CDE41-3F97-42DC-B5AC-2FA56186065D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2A7CDE41-3F97-42DC-B5AC-2FA56186065D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2A7CDE41-3F97-42DC-B5AC-2FA56186065D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2A7CDE41-3F97-42DC-B5AC-2FA56186065D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{12EBA5C5-F7B4-487E-B6AD-11F6D6FC015D} = {FDFFB206-4B62-4685-B223-8261794A5A80}
+		{EE5AE083-1C1D-4246-AD43-838F9FEABCAB} = {FDFFB206-4B62-4685-B223-8261794A5A80}
+		{29ADC303-F297-4EE4-B1F8-9B5A00D18A2E} = {FDFFB206-4B62-4685-B223-8261794A5A80}
+		{2A7CDE41-3F97-42DC-B5AC-2FA56186065D} = {FDFFB206-4B62-4685-B223-8261794A5A80}
+	EndGlobalSection
+EndGlobal

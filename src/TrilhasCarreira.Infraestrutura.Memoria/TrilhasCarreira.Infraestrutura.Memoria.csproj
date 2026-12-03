@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>TrilhasCarreira.Infraestrutura.Memoria</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Dados\dados-iniciais.json" LogicalName="dados-iniciais.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TrilhasCarreira.Dominio\TrilhasCarreira.Dominio.csproj" />
+  </ItemGroup>
+
+</Project>

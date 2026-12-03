@@ -1,0 +1,89 @@
+@page
+@model IndicadoresModel
+@{
+    ViewData["Title"] = "Indicadores";
+    ViewData["MenuAtivo"] = "Indicadores";
+    var p = Model.Painel;
+}
+
+<div class="cabecalho">
+    <nav class="breadcrumb" aria-label="Caminho"><a href="/">Início</a> / Indicadores</nav>
+    <div class="titulo-linha">
+        <h1>Indicadores</h1>
+        <span class="badge">Perfil RH</span>
+    </div>
+    <p class="subtitulo">Acompanhe o cadastro de trilhas e cargos, as ações pendentes e o interesse dos colaboradores.</p>
+</div>
+
+<section class="kpis" aria-label="Resumo">
+    <div class="cartao kpi">
+        <span class="kpi-rotulo">Trilhas cadastradas</span>
+        <span class="kpi-valor">@p.TrilhasCadastradas</span>
+        <span class="kpi-detalhe"><b>@p.ColaboradoresEmTrilhas</b> colaboradores cadastrados em trilhas</span>
+        <a class="link-acao" href="/CadastreUmaTrilha">Ver trilhas</a>
+    </div>
+    <div class="cartao kpi">
+        <span class="kpi-rotulo">Cargos cadastrados</span>
+        <span class="kpi-valor">@p.CargosCadastrados</span>
+        <span class="kpi-detalhe"><b>@p.ColaboradoresEmCargos</b> colaboradores cadastrados em cargos</span>
+        <a class="link-acao" href="/CadastreUmCargo">Ver cargos</a>
+    </div>
+    <div class="cartao kpi">
+        <span class="kpi-rotulo">Cargos sem trilha</span>
+        <span class="kpi-valor">@p.CargosSemTrilha</span>
+        <span class="kpi-detalhe"><b>@p.ColaboradoresEmCargosSemTrilha</b> colaboradores nesses cargos</span>
+        <a class="link-acao" href="/CargosSemTrilha">Ver cargos sem trilha</a>
+    </div>
+    <div class="cartao kpi">
+        <span class="kpi-rotulo">Ações necessárias</span>
+        <span class="kpi-valor">@p.Acoes.TotalCargos <small>cargos</small></span>
+        <div class="tags">
+            <span class="@TagAcao.SemTrilha.Css()">Cargo sem trilha vinculada @p.Acoes.SemTrilha</span>
+            <span class="@TagAcao.CadastroIncompleto.Css()">Cadastro incompleto @p.Acoes.CadastroIncompleto</span>
+            <span class="@TagAcao.Desatualizado.Css()">Desatualizado @p.Acoes.Desatualizado</span>
+        </div>
+        <a class="link-acao" href="/AcoesNecessarias">Ver ações</a>
+    </div>
+    <div class="cartao kpi">
+        <span class="kpi-rotulo">Revisões aguardando aprovação</span>
+        <span class="kpi-valor">@p.RevisoesPendentes</span>
+        <span class="kpi-detalhe">Fichas alteradas que só aparecem para o colaborador após a aprovação</span>
+        <a class="link-acao" href="/Revisoes">Ver revisões</a>
+    </div>
+</section>
+
+<div class="duas-colunas">
+    <section class="cartao cartao-secao">
+        <header>
+            <h2>Colaboradores por trilha</h2>
+            <p>Quantos colaboradores estão cadastrados em cada trilha</p>
+        </header>
+        <div class="lista-contagem">
+            <div class="linha cabeca"><span>Trilha</span><span>Colaboradores</span></div>
+            @foreach (var i in p.ColaboradoresPorTrilha)
+            {
+                <div class="linha"><span>@i.Nome</span><span>@i.Quantidade</span></div>
+            }
+            @if (p.ColaboradoresPorTrilha.Count == 0) { <p class="sem-dados">Nenhuma trilha cadastrada.</p> }
+        </div>
+    </section>
+    <section class="cartao cartao-secao">
+        <header>
+            <h2>Colaboradores por cargo</h2>
+            <p>Os 10 cargos com mais colaboradores hoje</p>
+        </header>
+        <div class="lista-contagem">
+            <div class="linha cabeca"><span>Cargo</span><span>Colaboradores</span></div>
+            @foreach (var i in p.ColaboradoresPorCargo)
+            {
+                <div class="linha"><span>@i.Nome</span><span>@i.Quantidade</span></div>
+            }
+            @if (p.ColaboradoresPorCargo.Count == 0) { <p class="sem-dados">Nenhum cargo cadastrado.</p> }
+        </div>
+    </section>
+</div>
+
+<div class="duas-colunas">
+    <partial name="_Barras" model="@(("Cargos mais vistos", $"Top 10 fichas abertas nos últimos {p.DiasCargosMaisVistos} dias", p.CargosMaisVistos, false))" />
+    <partial name="_Barras" model="@(("Cargos mais favoritados", "Top 10 destinos que os colaboradores querem alcançar", p.CargosMaisFavoritados, true))" />
+</div>

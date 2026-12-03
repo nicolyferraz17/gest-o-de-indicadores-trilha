@@ -1,0 +1,57 @@
+@page
+@model CargosSemTrilhaModel
+@{
+    ViewData["Title"] = "Cargos sem trilha";
+    ViewData["MenuAtivo"] = "Indicadores";
+}
+
+<div class="cabecalho">
+    <nav class="breadcrumb" aria-label="Caminho"><a href="/">Início</a> / <a href="/Indicadores">Indicadores</a> / Cargos sem trilha</nav>
+    <div class="titulo-linha">
+        <h1>Cargos sem trilha</h1>
+        <span class="badge">Perfil RH</span>
+    </div>
+    <p class="subtitulo">Cargos cadastrados que precisam ser vinculados a uma trilha.</p>
+</div>
+
+<section class="cartao cartao-tabela">
+    <div class="tabela-topo">
+        <div>
+            <h2>Cargos sem trilha</h2>
+            <span class="contagem">Cargos cadastrados que ainda não estão em nenhuma trilha. O colaborador nesses cargos não vê para onde pode evoluir. Vincule cada um a uma trilha em Cadastre uma trilha.</span>
+        </div>
+        <span class="badge">@Model.Cargos.Count cargos</span>
+    </div>
+
+    <div class="tabela-rolagem">
+        <table>
+            <thead>
+                <tr>
+                    <th>Cargo</th>
+                    <th>Área</th>
+                    <th>Família</th>
+                    <th>Colaboradores</th>
+                    <th class="direita">Ação</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Cargos.Count == 0)
+                {
+                    <tr><td colspan="5" class="vazio">Todos os cargos estão em alguma trilha.</td></tr>
+                }
+                @foreach (var c in Model.Cargos)
+                {
+                    <tr>
+                        <td class="forte">@c.Titulo</td>
+                        <td class="secundario">@(c.Area ?? "—")</td>
+                        <td class="secundario">@(c.Familia ?? "—")</td>
+                        <td>@c.Colaboradores</td>
+                        <td class="direita"><a class="link-acao" href="/CadastreUmaTrilha">Vincular a uma trilha</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<a class="link-acao" href="/Indicadores">Voltar aos indicadores</a>

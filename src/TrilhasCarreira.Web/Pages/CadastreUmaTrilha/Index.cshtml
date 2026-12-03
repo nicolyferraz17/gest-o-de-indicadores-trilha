@@ -1,0 +1,70 @@
+@page
+@model TrilhasCarreira.Web.Pages.CadastreUmaTrilha.IndexModel
+@{
+    ViewData["Title"] = "Gestão de trilhas";
+    ViewData["MenuAtivo"] = "Cadastre uma trilha";
+}
+
+<div class="cabecalho">
+    <nav class="breadcrumb" aria-label="Caminho"><a href="/">Início</a> / Cadastre uma trilha</nav>
+    <div class="titulo-linha">
+        <h1>Gestão de trilhas</h1>
+        <span class="badge">Perfil RH</span>
+    </div>
+    <p class="subtitulo">Cadastre, edite e exclua as trilhas que os colaboradores veem. Os números do indicador "Trilhas cadastradas" vêm desta lista.</p>
+</div>
+
+<section class="cartao cartao-tabela">
+    <div class="tabela-topo">
+        <div>
+            <h2>Trilhas cadastradas</h2>
+            <span class="contagem">Mostrando @Model.Trilhas.Count de @Model.Trilhas.Count itens</span>
+        </div>
+        <div class="filtros">
+            <form method="get" role="search">
+                <label><span class="visualmente-oculto">Buscar por trilha ou área</span>
+                    <input class="campo-busca" type="search" name="busca" value="@Model.Busca" placeholder="Buscar por trilha ou área" />
+                </label>
+            </form>
+            <a class="botao botao-primario" href="/CadastreUmaTrilha/Editar">Cadastrar trilha</a>
+        </div>
+    </div>
+
+    <div class="tabela-rolagem">
+        <table>
+            <thead>
+                <tr>
+                    <th>Trilha</th>
+                    <th>Área</th>
+                    <th>Cargos na trilha</th>
+                    <th>Colaboradores cadastrados</th>
+                    <th class="direita">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Trilhas.Count == 0)
+                {
+                    <tr><td colspan="5" class="vazio">Nenhuma trilha encontrada.</td></tr>
+                }
+                @foreach (var t in Model.Trilhas)
+                {
+                    <tr>
+                        <td><span class="forte">@t.Nome</span><br /><span class="caminho">@t.Caminho</span></td>
+                        <td class="secundario">@(t.Area ?? "—")</td>
+                        <td>@t.QuantidadeCargos</td>
+                        <td>@t.Colaboradores</td>
+                        <td class="direita">
+                            <span class="acoes-linha">
+                                <a class="link-acao" href="/CadastreUmaTrilha/Editar?id=@t.Id">Editar</a>
+                                <form method="post" asp-page-handler="Excluir" asp-route-id="@t.Id" class="form-inline"
+                                      data-confirmar="Excluir a trilha @t.Nome? Ela sai das telas e dos indicadores." onsubmit="return confirm(this.dataset.confirmar);">
+                                    <button type="submit" class="link-botao perigo">Excluir</button>
+                                </form>
+                            </span>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

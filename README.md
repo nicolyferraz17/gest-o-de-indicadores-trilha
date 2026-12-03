@@ -1,0 +1,101 @@
+# Trilhas de carreira — telas do perfil RH
+
+Aplicação ASP.NET Core 8 (Razor Pages + API REST) com banco PostgreSQL (EF Core 8).
+
+| Tela | Rota | O que faz |
+|---|---|---|
+| Indicadores | `/Indicadores` | Trilhas e cargos cadastrados, cargos sem trilha, colaboradores por trilha e por cargo, ações necessárias, revisões pendentes, top 10 cargos mais vistos e mais favoritados |
+| Cargos sem trilha | `/CargosSemTrilha` | Cargos que ainda não estão em nenhuma trilha |
+| Ações necessárias | `/AcoesNecessarias` | Cargos com as tags **Cargo sem trilha vinculada**, **Cadastro incompleto** e **Desatualizado**, com filtro e paginação; "Revisar cargo" abre a tela de edição do cargo |
+| Cadastre um cargo | `/CadastreUmCargo` | Lista com busca, cadastro, edição e exclusão de cargos |
+| Cadastre uma trilha | `/CadastreUmaTrilha` | Lista de trilhas e editor com a sequência de cargos (etapas) |
+| Revisões | `/Revisoes` | Aprovação ou reprovação das alterações nas fichas (RH Admin) |
+
+As telas "Perfil" e "Possíveis trilhas" (do colaborador) aparecem no menu, mas ainda não fazem parte do projeto.
+
+## Ver a aplicação pelo GitHub (Codespaces)
+
+1. No repositório do GitHub, clique em **Code › Codespaces › Create codespace on main**.
+2. Aguarde a preparação (alguns minutos na primeira vez). A aplicação sobe sozinha no modo de demonstração.
+3. Quando aparecer o aviso da porta **5080**, clique em **Open in Browser**. Se não aparecer, abra a aba **Ports** e clique no ícone de globo da porta 5080.
+
+Para mostrar a outra pessoa, mude a visibilidade da porta para "Private to Organization" ou "Public" na aba Ports. O codespace usa a cota de horas da conta do GitHub; pare-o quando terminar.
+
+A cada envio para o GitHub, o build automático (aba **Actions**) compila o projeto, roda os scripts do banco num PostgreSQL e abre as telas com o banco real.
+
+## Como rodar
+
+Pré-requisito: .NET SDK 8.0.
+
+### Demonstração, sem banco
+
+```bash
+dotnet run --project src/TrilhasCarreira.Web --launch-profile "Demonstracao (memoria)"
+```
+
+Usa o banco em memória com os 39 cargos da planilha do RH, as 6 trilhas propostas e **colaboradores, favoritos e visualizações fictícios** (só para os indicadores terem o que mostrar). Tudo se perde ao parar a aplicação. O acesso entra como um RH Admin de teste.
+
+### Com PostgreSQL
+
+1. Crie o banco e rode os scripts, nesta ordem:
+   ```bash
+   psql -d trilhas -f database/001_estrutura.sql
+   psql -d trilhas -f database/002_carga_inicial.sql
+   ```
+2. Ajuste `ConnectionStrings:Trilhas` no `appsettings.json` (ou em variável de ambiente `ConnectionStrings__Trilhas`). Não deixe a senha no arquivo em produção.
+3. Rode:
+   ```bash
+   dotnet run --project src/TrilhasCarreira.Web --launch-profile "Desenvolvimento (PostgreSQL)"
+   ```
+
+Os scripts foram testados no PostgreSQL 16. Se a TI preferir migrations do EF Core, gere a primeira com `dotnet ef migrations add Inicial` a partir do `TrilhasDbContext`; o mapeamento já segue os mesmos nomes dos scripts.
+
+## Estrutura
+
+```
+src/
+  TrilhasCarreira.Dominio/                 Entidades, regras (tags, trilha, salário) e interfaces. Sem dependências.
+  TrilhasCarreira.Infraestrutura.Postgres/ EF Core + Npgsql: DbContext, repositórios e consultas dos indicadores
+  TrilhasCarreira.Infraestrutura.Memoria/  Banco em memória para demonstração e testes
+  TrilhasCarreira.Web/                     Telas (Pages/), serviços (Servicos/), API (Api/), autenticação
+database/                                  Scripts SQL de estrutura e carga inicial
+```
+
+## Regras de negócio implementadas
+
+- **Cargo sem trilha vinculada**: o cargo está cadastrado, mas não aparece em nenhuma trilha ativa (pendência de construção de trilha). Vem das etapas cadastradas em "Cadastre uma trilha".
+- **Cadastro incompleto**: falta área, setor, família, CBO ou algum campo de texto da ficha. A dica da tag mostra o que falta.
+- **Desatualizado**: a última atualização aprovada tem mais de `RegrasAcoes:MesesParaDesatualizado` meses (padrão 12, RN05) ou não tem data.
+- **Fluxo de revisão (RN04)**: criar ou alterar um cargo gera uma revisão (rascunho → aguardando aprovação → aprovada ou reprovada). A ficha publicada só muda quando o RH Admin aprova, e a data da última atualização passa a ser o dia da aprovação. Só há uma revisão em andamento por cargo.
+- **Exclusão lógica**: cargos e trilhas excluídos saem das telas e dos indicadores, mas ficam no banco. Um cargo que está numa trilha não pode ser excluído.
+- **Regra salarial (RN06)**: ao salvar uma trilha, a tela avisa quando um passo leva a um cargo com salário-base menor (esse passo não aparecerá para o colaborador). O salário-base nunca aparece fora das telas do RH.
+
+## API (todas as rotas exigem o perfil RH Admin)
+
+| Método | Rota |
+|---|---|
+| GET | `/api/indicadores` |
+| GET | `/api/acoes-necessarias?tag=SemTrilha&pagina=1` e `/api/acoes-necessarias/resumo` |
+| GET / POST | `/api/cargos` (busca e cadastro) |
+| GET / DELETE | `/api/cargos/{id}` |
+| PUT | `/api/cargos/{id}/revisao?enviar=true` |
+| GET | `/api/revisoes` |
+| POST | `/api/revisoes/{id}/aprovar` e `/api/revisoes/{id}/reprovar` |
+| GET / POST | `/api/trilhas` |
+| PUT / DELETE | `/api/trilhas/{id}` |
+
+## O que a TI precisa completar antes de produção
+
+1. **SSO corporativo**: hoje só existe a autenticação de desenvolvimento, que só funciona no ambiente Development. Em `Program.cs` está indicado como ligar o Entra ID (Azure AD) com `Microsoft.Identity.Web`; o papel do aplicativo deve se chamar `RhAdmin`.
+2. **Integração com a folha**: preencher a tabela `colaboradores` (nome, e-mail, cargo atual) por API ou carga diária (RNF06).
+3. **Telas do colaborador**: são elas que vão gravar `inscricoes_trilha`, `favoritos` e `visualizacoes_cargo`, que alimentam os indicadores.
+4. **Perfil Gestor**: quando existir, incluir a etapa de validação do gestor no fluxo de revisão.
+5. **Auditoria (RNF08)**: a tabela `revisoes_cargo` já guarda quem propôs e quem decidiu cada alteração; falta registrar as alterações de trilhas.
+6. **Testes automatizados** do domínio e dos serviços.
+7. **Hospedagem**: o `Dockerfile` gera a imagem para Azure App Service ou servidor interno. Fora do ambiente Development a aplicação exige o SSO (item 1).
+
+## Pontos para validar com o RH
+
+- A ordem dos cargos nas 6 trilhas da carga inicial é uma proposta baseada na planilha.
+- Cargos fora das trilhas da carga inicial (aparecem em "Cargos sem trilha"): Analista Tec de Sinistro I, Analista de Atendimento, Vendedor Técnico Película, Agente de Atendimento BPO, Auxiliar Atendimento Cliente e Operador de Estoque Engenharia.
+- A coluna CBO da planilha traz um dígito ou #N/A, não o código CBO de 6 dígitos.

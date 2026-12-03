@@ -1,0 +1,19 @@
+{
+  "profiles": {
+    "Demonstracao (memoria)": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "applicationUrl": "http://localhost:5080",
+      "environmentVariables": { "ASPNETCORE_ENVIRONMENT": "Development" }
+    },
+    "Desenvolvimento (PostgreSQL)": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "applicationUrl": "http://localhost:5080",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "Banco__Provedor": "Postgres"
+      }
+    }
+  }
+}

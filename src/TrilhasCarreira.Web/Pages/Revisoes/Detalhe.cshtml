@@ -1,0 +1,81 @@
+@page
+@model TrilhasCarreira.Web.Pages.Revisoes.DetalheModel
+@{
+    ViewData["Title"] = "Revisão de cargo";
+    ViewData["MenuAtivo"] = "Cadastre um cargo";
+    var r = Model.Revisao;
+    var novo = Model.Cargo is { Publicado: false };
+}
+
+<div class="cabecalho">
+    <nav class="breadcrumb" aria-label="Caminho"><a href="/">Início</a> / <a href="/Revisoes">Revisões</a> / @r.Dados.Titulo</nav>
+    <div class="titulo-linha">
+        <h1>Revisão: @r.Dados.Titulo</h1>
+        <span class="badge">@r.Status.Texto()</span>
+        <span class="@(novo ? "tag tag-alerta" : "badge")">@r.Origem.Texto()</span>
+    </div>
+    <p class="subtitulo">Feita por @r.CriadaPor em @r.AtualizadaEm.ToLocalTime().ToString("dd/MM/yyyy HH:mm").</p>
+</div>
+
+<partial name="_Erros" model="Model.Erros" />
+
+<section class="cartao cartao-tabela">
+    <div class="tabela-topo">
+        <div>
+            <h2>@(novo ? "Conteúdo do cargo novo" : "O que muda na ficha")</h2>
+            <span class="contagem">@Model.Diferencas.Count campos @(novo ? "preenchidos" : "alterados")</span>
+        </div>
+    </div>
+    <div class="tabela-rolagem">
+        <table class="diferencas">
+            <thead>
+                <tr>
+                    <th style="width: 20%">Campo</th>
+                    @if (!novo) { <th style="width: 40%">Hoje</th> }
+                    <th>@(novo ? "Valor" : "Proposto")</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Diferencas.Count == 0)
+                {
+                    <tr><td colspan="3" class="vazio">Nenhuma diferença em relação à ficha publicada.</td></tr>
+                }
+                @foreach (var d in Model.Diferencas)
+                {
+                    <tr>
+                        <td class="forte">@d.Campo</td>
+                        @if (!novo) { <td class="antes">@(d.Atual ?? "(vazio)")</td> }
+                        <td>@(d.Proposto ?? "(vazio)")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+@if (r.EmAndamento)
+{
+    <div class="duas-colunas">
+        <form method="post" asp-page-handler="Aprovar" asp-route-id="@r.Id" class="cartao cartao-secao">
+            <header>
+                <h2>Aprovar</h2>
+                <p>A ficha é publicada com o conteúdo acima e a data da última atualização passa a ser hoje.</p>
+            </header>
+            <div><button type="submit" class="botao botao-primario">Aprovar e publicar</button></div>
+        </form>
+        <form method="post" asp-page-handler="Reprovar" asp-route-id="@r.Id" class="cartao cartao-secao formulario">
+            <header>
+                <h2>Reprovar</h2>
+                <p>A ficha publicada não muda. Quem fez a revisão verá o motivo.</p>
+            </header>
+            <label>Motivo<textarea asp-for="Motivo" rows="2" required></textarea></label>
+            <div><button type="submit" class="botao botao-contorno">Reprovar</button></div>
+        </form>
+    </div>
+}
+else
+{
+    <div class="alerta alerta-info">Revisão já decidida por @r.DecididaPor. @(r.Motivo is null ? "" : "Motivo: " + r.Motivo)</div>
+}
+
+<a class="link-acao" href="/Revisoes">Voltar às revisões</a>
