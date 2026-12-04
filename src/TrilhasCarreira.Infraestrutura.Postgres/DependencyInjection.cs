@@ -12,12 +12,11 @@ public static class DependencyInjection
     {
         services.AddDbContext<TrilhasDbContext>(o => o
             .UseNpgsql(connectionString)
-            .UseSnakeCaseNamingConvention());
+            .UseSnakeCaseNamingConvention()
+            .UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking));
 
-        services.AddScoped<IUnidadeDeTrabalho>(sp => sp.GetRequiredService<TrilhasDbContext>());
         services.AddScoped<ICargoRepository, CargoRepository>();
         services.AddScoped<ITrilhaRepository, TrilhaRepository>();
-        services.AddScoped<IRevisaoRepository, RevisaoRepository>();
         services.AddScoped<IIndicadoresQuery, IndicadoresQuery>();
         return services;
     }

@@ -38,17 +38,35 @@ jobs:
           psql -h localhost -U postgres -d trilhas -v ON_ERROR_STOP=1 -f database/002_carga_inicial.sql
           psql -h localhost -U postgres -d trilhas -tc "SELECT count(*) FROM cargos"
 
-      - name: Abrir as telas com o banco PostgreSQL
+      - name: Chamar a API de Indicadores com o banco PostgreSQL
         env:
           ASPNETCORE_ENVIRONMENT: Development
           ASPNETCORE_URLS: http://localhost:5080
           Banco__Provedor: Postgres
           ConnectionStrings__Trilhas: Host=localhost;Database=trilhas;Username=postgres;Password=postgres
         run: |
-          dotnet run --project src/TrilhasCarreira.Web -c Release --no-build &
-          for i in $(seq 1 30); do curl -sf http://localhost:5080/Indicadores > /dev/null && break; sleep 2; done
-          for p in /Indicadores /AcoesNecessarias /CargosSemTrilha /CadastreUmCargo /CadastreUmaTrilha /Revisoes /api/acoes-necessarias/resumo; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:5080$p")
-            echo "$code $p"
-            test "$code" = "200"
-          done
+          dotnet run --project src/TrilhasCarreira.Web -c Release --no-build > api.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:5080/api/indicadores > /dev/null && break; sleep 2; done
+          code=$(curl -s -o resposta.json -w '%{http_code}' http://localhost:5080/api/indicadores)
+          echo "$code /api/indicadores"
+          if [ "$code" != "200" ]; then
+            echo "--- resposta ---"; cat resposta.json; echo
+            echo "--- log da API ---"; cat api.log
+            # Mostra o erro também no resumo da execução (aba Annotations).
+            erro=$(grep -m1 -E "Exception|error|fail:" -A3 api.log | tr '\n' ' ' | cut -c1-900)
+            echo "::error title=API de Indicadores respondeu $code::${erro:-sem log de erro; veja o passo completo}"
+            exit 1
+          fi
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci
+      - run: npx ng build

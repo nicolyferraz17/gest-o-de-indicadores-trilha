@@ -1,19 +1,14 @@
-using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.ChangeTracking;
 using TrilhasCarreira.Dominio.Entidades;
-using TrilhasCarreira.Dominio.Repositorios;
 
 namespace TrilhasCarreira.Infraestrutura.Postgres;
 
 /// <summary>
-/// Mapeamento do banco PostgreSQL. A estrutura das tabelas está em database/001_estrutura.sql;
+/// Mapeamento (somente leitura) do banco PostgreSQL usado pelos indicadores. A estrutura das tabelas está em database/001_estrutura.sql;
 /// os nomes em snake_case vêm de UseSnakeCaseNamingConvention (ver DependencyInjection).
 /// </summary>
-public class TrilhasDbContext : DbContext, IUnidadeDeTrabalho
+public class TrilhasDbContext : DbContext
 {
-    private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
-
     public TrilhasDbContext(DbContextOptions<TrilhasDbContext> options) : base(options) { }
 
     public DbSet<Cargo> Cargos => Set<Cargo>();
@@ -23,9 +18,6 @@ public class TrilhasDbContext : DbContext, IUnidadeDeTrabalho
     public DbSet<InscricaoTrilha> InscricoesTrilha => Set<InscricaoTrilha>();
     public DbSet<Favorito> Favoritos => Set<Favorito>();
     public DbSet<VisualizacaoCargo> VisualizacoesCargo => Set<VisualizacaoCargo>();
-    public DbSet<RevisaoCargo> RevisoesCargo => Set<RevisaoCargo>();
-
-    public Task SalvarAsync(CancellationToken ct = default) => SaveChangesAsync(ct);
 
     protected override void OnModelCreating(ModelBuilder b)
     {
@@ -91,26 +83,6 @@ public class TrilhasDbContext : DbContext, IUnidadeDeTrabalho
         {
             e.ToTable("visualizacoes_cargo");
             e.HasOne<Cargo>().WithMany().HasForeignKey(x => x.CargoId);
-        });
-
-        b.Entity<RevisaoCargo>(e =>
-        {
-            e.ToTable("revisoes_cargo");
-            e.Ignore(x => x.EmAndamento);
-            e.Property(x => x.Status).HasConversion<string>().HasMaxLength(30);
-            e.Property(x => x.Origem).HasConversion<string>().HasMaxLength(30);
-            e.Property(x => x.CriadaPor).HasMaxLength(200).IsRequired();
-            e.Property(x => x.DecididaPor).HasMaxLength(200);
-            e.Property(x => x.Dados)
-                .HasColumnType("jsonb")
-                .HasConversion(
-                    v => JsonSerializer.Serialize(v, Json),
-                    s => JsonSerializer.Deserialize<DadosCargo>(s, Json) ?? new DadosCargo(),
-                    new ValueComparer<DadosCargo>(
-                        (a, c) => JsonSerializer.Serialize(a, Json) == JsonSerializer.Serialize(c, Json),
-                        v => JsonSerializer.Serialize(v, Json).GetHashCode(),
-                        v => JsonSerializer.Deserialize<DadosCargo>(JsonSerializer.Serialize(v, Json), Json)!));
-            e.HasOne(x => x.Cargo).WithMany().HasForeignKey(x => x.CargoId);
         });
     }
 }

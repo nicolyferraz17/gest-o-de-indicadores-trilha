@@ -1,8 +1,5 @@
 using System.Globalization;
-using System.Text.Encodings.Web;
 using System.Text.Json.Serialization;
-using System.Text.Unicode;
-using Microsoft.Extensions.WebEncoders;
 using Microsoft.AspNetCore.Localization;
 using TrilhasCarreira.Infraestrutura.Memoria;
 using TrilhasCarreira.Infraestrutura.Postgres;
@@ -49,18 +46,9 @@ builder.Services.AddAuthorization(o => o.AddPolicy(Perfis.RhAdmin, p => p.Requir
 builder.Services.Configure<RegrasAcoesOptions>(builder.Configuration.GetSection(RegrasAcoesOptions.Secao));
 builder.Services.Configure<IndicadoresOptions>(builder.Configuration.GetSection(IndicadoresOptions.Secao));
 builder.Services.AddSingleton(TimeProvider.System);
-builder.Services.AddScoped<AcoesNecessariasService>();
-builder.Services.AddScoped<CargoService>();
-builder.Services.AddScoped<TrilhaService>();
 builder.Services.AddScoped<IndicadoresService>();
 
-builder.Services.AddRazorPages(o =>
-{
-    o.Conventions.AuthorizeFolder("/", Perfis.RhAdmin);
-    o.Conventions.AllowAnonymousToPage("/Error");
-});
-// Acentos saem como texto normal no HTML (e não como &#xE9;).
-builder.Services.Configure<WebEncoderOptions>(o => o.TextEncoderSettings = new TextEncoderSettings(UnicodeRanges.All));
+builder.Services.AddProblemDetails();
 builder.Services.ConfigureHttpJsonOptions(o => o.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 
 var app = builder.Build();
@@ -75,18 +63,15 @@ app.UseRequestLocalization(new RequestLocalizationOptions
 
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/Error");
+    app.UseExceptionHandler();
     app.UseHsts();
 }
 
 app.UseHttpsRedirection();
-app.UseStaticFiles();
 app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
 
-app.MapRazorPages();
-app.MapApiRh();
-app.MapGet("/", () => Results.Redirect("/Indicadores"));
+app.MapApiIndicadores();
 
 app.Run();
