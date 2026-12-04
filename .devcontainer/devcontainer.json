@@ -3,7 +3,7 @@
   "image": "mcr.microsoft.com/devcontainers/dotnet:1-8.0",
   "forwardPorts": [5080],
   "portsAttributes": {
-    "5080": { "label": "Trilhas de carreira", "onAutoForward": "openBrowser" }
+    "5080": { "label": "API de Indicadores", "onAutoForward": "notify" }
   },
   "postCreateCommand": "dotnet restore",
   "postAttachCommand": "dotnet run --project src/TrilhasCarreira.Web --launch-profile \"Demonstracao (memoria)\"",

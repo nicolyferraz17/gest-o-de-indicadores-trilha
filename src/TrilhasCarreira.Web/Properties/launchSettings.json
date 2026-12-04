@@ -3,12 +3,14 @@
     "Demonstracao (memoria)": {
       "commandName": "Project",
       "launchBrowser": true,
+      "launchUrl": "api/indicadores",
       "applicationUrl": "http://localhost:5080",
       "environmentVariables": { "ASPNETCORE_ENVIRONMENT": "Development" }
     },
     "Desenvolvimento (PostgreSQL)": {
       "commandName": "Project",
       "launchBrowser": true,
+      "launchUrl": "api/indicadores",
       "applicationUrl": "http://localhost:5080",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development",

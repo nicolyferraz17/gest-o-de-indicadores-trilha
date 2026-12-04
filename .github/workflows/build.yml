@@ -38,7 +38,7 @@ jobs:
           psql -h localhost -U postgres -d trilhas -v ON_ERROR_STOP=1 -f database/002_carga_inicial.sql
           psql -h localhost -U postgres -d trilhas -tc "SELECT count(*) FROM cargos"
 
-      - name: Abrir as telas com o banco PostgreSQL
+      - name: Chamar a API de Indicadores com o banco PostgreSQL
         env:
           ASPNETCORE_ENVIRONMENT: Development
           ASPNETCORE_URLS: http://localhost:5080
@@ -46,9 +46,20 @@ jobs:
           ConnectionStrings__Trilhas: Host=localhost;Database=trilhas;Username=postgres;Password=postgres
         run: |
           dotnet run --project src/TrilhasCarreira.Web -c Release --no-build &
-          for i in $(seq 1 30); do curl -sf http://localhost:5080/Indicadores > /dev/null && break; sleep 2; done
-          for p in /Indicadores /AcoesNecessarias /CargosSemTrilha /CadastreUmCargo /CadastreUmaTrilha /Revisoes /api/acoes-necessarias/resumo; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:5080$p")
-            echo "$code $p"
-            test "$code" = "200"
-          done
+          for i in $(seq 1 30); do curl -sf http://localhost:5080/api/indicadores > /dev/null && break; sleep 2; done
+          code=$(curl -s -o /dev/null -w '%{http_code}' http://localhost:5080/api/indicadores)
+          echo "$code /api/indicadores"
+          test "$code" = "200"
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci
+      - run: npx ng build

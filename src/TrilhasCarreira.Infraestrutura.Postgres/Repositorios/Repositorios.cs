@@ -11,27 +11,6 @@ public class CargoRepository : ICargoRepository
 
     public Task<List<Cargo>> ListarAtivosAsync(CancellationToken ct = default) =>
         _db.Cargos.Where(c => c.Ativo).OrderBy(c => c.Titulo).ToListAsync(ct);
-
-    public Task<Cargo?> ObterAsync(int id, CancellationToken ct = default) =>
-        _db.Cargos.FirstOrDefaultAsync(c => c.Id == id && c.Ativo, ct);
-
-    public async Task<(List<Cargo> Itens, int Total)> PesquisarAsync(string? busca, int pagina, int tamanho, CancellationToken ct = default)
-    {
-        var consulta = _db.Cargos.Where(c => c.Ativo);
-        if (!string.IsNullOrWhiteSpace(busca))
-        {
-            var padrao = $"%{busca.Trim()}%";
-            consulta = consulta.Where(c => EF.Functions.ILike(c.Titulo, padrao)
-                                        || (c.Area != null && EF.Functions.ILike(c.Area, padrao)));
-        }
-        var total = await consulta.CountAsync(ct);
-        var itens = await consulta.OrderBy(c => c.Titulo)
-            .Skip((pagina - 1) * tamanho).Take(tamanho)
-            .ToListAsync(ct);
-        return (itens, total);
-    }
-
-    public void Adicionar(Cargo cargo) => _db.Cargos.Add(cargo);
 }
 
 public class TrilhaRepository : ITrilhaRepository
@@ -45,41 +24,6 @@ public class TrilhaRepository : ITrilhaRepository
             .OrderBy(t => t.Nome)
             .AsSplitQuery()
             .ToListAsync(ct);
-
-    public Task<Trilha?> ObterAsync(int id, CancellationToken ct = default) =>
-        _db.Trilhas.Include(t => t.Etapas).ThenInclude(e => e.Cargo)
-            .FirstOrDefaultAsync(t => t.Id == id && t.Ativo, ct);
-
-    public void Adicionar(Trilha trilha) => _db.Trilhas.Add(trilha);
-
-    public void SubstituirEtapas(Trilha trilha, IReadOnlyList<int> cargosEmOrdem)
-    {
-        _db.TrilhaEtapas.RemoveRange(trilha.Etapas);
-        trilha.Etapas = cargosEmOrdem
-            .Select((cargoId, i) => new TrilhaEtapa { CargoId = cargoId, Ordem = i + 1, Trilha = trilha })
-            .ToList();
-    }
-}
-
-public class RevisaoRepository : IRevisaoRepository
-{
-    private readonly TrilhasDbContext _db;
-    public RevisaoRepository(TrilhasDbContext db) => _db = db;
-
-    public Task<RevisaoCargo?> ObterAsync(int id, CancellationToken ct = default) =>
-        _db.RevisoesCargo.Include(r => r.Cargo).FirstOrDefaultAsync(r => r.Id == id, ct);
-
-    public Task<RevisaoCargo?> ObterEmAndamentoAsync(int cargoId, CancellationToken ct = default) =>
-        _db.RevisoesCargo.FirstOrDefaultAsync(r => r.CargoId == cargoId
-            && (r.Status == StatusRevisao.Rascunho || r.Status == StatusRevisao.AguardandoAprovacao), ct);
-
-    public Task<List<RevisaoCargo>> ListarEmAndamentoAsync(CancellationToken ct = default) =>
-        _db.RevisoesCargo.Include(r => r.Cargo)
-            .Where(r => r.Status == StatusRevisao.Rascunho || r.Status == StatusRevisao.AguardandoAprovacao)
-            .OrderBy(r => r.AtualizadaEm)
-            .ToListAsync(ct);
-
-    public void Adicionar(RevisaoCargo revisao) => _db.RevisoesCargo.Add(revisao);
 }
 
 public class IndicadoresQuery : IIndicadoresQuery

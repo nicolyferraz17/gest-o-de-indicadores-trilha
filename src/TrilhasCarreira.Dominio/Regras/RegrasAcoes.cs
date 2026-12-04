@@ -67,12 +67,4 @@ public static class RegrasAcoes
         if (c.Competencias.Count == 0) faltantes.Add("Competências");
         return faltantes;
     }
-
-    public static string Rotulo(this TagAcao tag) => tag switch
-    {
-        TagAcao.SemTrilha => "Cargo sem trilha vinculada",
-        TagAcao.CadastroIncompleto => "Cadastro incompleto",
-        TagAcao.Desatualizado => "Desatualizado",
-        _ => tag.ToString()
-    };
 }

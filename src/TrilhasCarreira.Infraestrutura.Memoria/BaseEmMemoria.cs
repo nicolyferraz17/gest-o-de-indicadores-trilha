@@ -20,13 +20,9 @@ public class BaseEmMemoria
     public List<InscricaoTrilha> Inscricoes { get; } = new();
     public List<Favorito> Favoritos { get; } = new();
     public List<VisualizacaoCargo> Visualizacoes { get; } = new();
-    public List<RevisaoCargo> Revisoes { get; } = new();
 
-    private int _proximoCargo, _proximaTrilha, _proximaEtapa, _proximaRevisao;
-    public int NovoIdCargo() => Interlocked.Increment(ref _proximoCargo);
-    public int NovoIdTrilha() => Interlocked.Increment(ref _proximaTrilha);
-    public int NovoIdEtapa() => Interlocked.Increment(ref _proximaEtapa);
-    public int NovoIdRevisao() => Interlocked.Increment(ref _proximaRevisao);
+    private int _proximaEtapa;
+    private int NovoIdEtapa() => Interlocked.Increment(ref _proximaEtapa);
 
     public BaseEmMemoria(bool gerarDemonstracao)
     {
@@ -51,7 +47,6 @@ public class BaseEmMemoria
             c.CriadoEm = c.AtualizadoEm = agora;
             Cargos.Add(c);
         }
-        _proximoCargo = Cargos.Max(c => c.Id);
 
         foreach (var t in dados.Trilhas)
         {
@@ -63,7 +58,6 @@ public class BaseEmMemoria
             }).ToList();
             Trilhas.Add(trilha);
         }
-        _proximaTrilha = Trilhas.Max(t => t.Id);
     }
 
     private void GerarDemonstracao()
