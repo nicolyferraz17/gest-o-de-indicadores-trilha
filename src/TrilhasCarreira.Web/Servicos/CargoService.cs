@@ -166,6 +166,7 @@ public class CargoService
         {
             ("Título", atual.Titulo, proposto.Titulo),
             ("Cargo de liderança", atual.Lideranca ? "Sim" : "Não", proposto.Lideranca ? "Sim" : "Não"),
+            ("Porta de entrada em todas as trilhas", atual.PortaDeEntrada ? "Sim" : "Não", proposto.PortaDeEntrada ? "Sim" : "Não"),
             ("Área", atual.Area, proposto.Area),
             ("Setor", atual.Setor, proposto.Setor),
             ("Família de cargos", atual.Familia, proposto.Familia),

@@ -25,6 +25,8 @@ public class TrilhaService
     public async Task<List<ItemTrilha>> ListarAsync(string? busca, CancellationToken ct = default)
     {
         var trilhas = await _trilhas.ListarAtivasAsync(ct);
+        var entradas = await PortasDeEntradaAsync(ct);
+        var prefixo = entradas.Count == 0 ? "" : string.Join(" ou ", entradas.Select(c => c.Titulo)) + " → ";
         var colaboradores = (await _indicadores.ColaboradoresPorTrilhaAsync(ct)).ToDictionary(x => x.Id, x => x.Quantidade);
 
         return trilhas
@@ -33,10 +35,14 @@ public class TrilhaService
                         || (t.Area?.Contains(busca.Trim(), StringComparison.OrdinalIgnoreCase) ?? false))
             .Select(t => new ItemTrilha(t.Id, t.Nome, t.Area, t.Etapas.Count,
                 colaboradores.GetValueOrDefault(t.Id),
-                string.Join(" → ", t.EtapasOrdenadas.Select(e => e.Cargo?.Titulo ?? "?"))))
+                prefixo + string.Join(" → ", t.EtapasOrdenadas.Select(e => e.Cargo?.Titulo ?? "?"))))
             .OrderBy(t => t.Nome)
             .ToList();
     }
+
+    /// <summary>Cargos publicados marcados como porta de entrada, na ordem em que foram cadastrados.</summary>
+    public async Task<List<Cargo>> PortasDeEntradaAsync(CancellationToken ct = default) =>
+        (await _cargos.ListarAtivosAsync(ct)).Where(c => c.Publicado && c.PortaDeEntrada).OrderBy(c => c.Id).ToList();
 
     /// <summary>Cria (id nulo) ou altera uma trilha. Os cargos vêm na ordem da trilha.</summary>
     public async Task<(Resultado Resultado, int? TrilhaId)> SalvarAsync(int? id, string nome, string? area, string? descricao,
@@ -46,6 +52,8 @@ public class TrilhaService
         var ativos = (await _cargos.ListarAtivosAsync(ct)).ToDictionary(c => c.Id);
         if (cargosEmOrdem.Any(c => !ativos.ContainsKey(c)))
             erros.Add("Algum cargo da trilha foi excluído. Revise as etapas.");
+        foreach (var entrada in cargosEmOrdem.Where(c => ativos.TryGetValue(c, out var cargo) && cargo.PortaDeEntrada))
+            erros.Add($"{ativos[entrada].Titulo} já é porta de entrada de todas as trilhas. Retire-o das etapas.");
         if (erros.Count > 0) return (Resultado.Falha(erros), id);
 
         var agora = DateTime.UtcNow;

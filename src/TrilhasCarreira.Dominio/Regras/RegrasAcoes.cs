@@ -22,7 +22,7 @@ public static class RegrasAcoes
     {
         var tags = new List<TagAcao>();
 
-        if (!EstaEmTrilha(cargo.Id, trilhas))
+        if (!EstaEmTrilha(cargo, trilhas))
             tags.Add(TagAcao.SemTrilha);
 
         var faltantes = CamposFaltantes(cargo);
@@ -35,9 +35,14 @@ public static class RegrasAcoes
         return new AvaliacaoCargo(cargo, tags, faltantes);
     }
 
-    /// <summary>O cargo aparece em pelo menos uma trilha ativa.</summary>
-    public static bool EstaEmTrilha(int cargoId, IReadOnlyCollection<Trilha> trilhas) =>
-        trilhas.Any(t => t.Ativo && t.Etapas.Any(e => e.CargoId == cargoId));
+    /// <summary>
+    /// O cargo aparece em pelo menos uma trilha ativa. Cargo marcado como porta de entrada
+    /// (Jovem Aprendiz, Estagiário) faz parte de toda trilha ativa sem estar nas etapas.
+    /// </summary>
+    public static bool EstaEmTrilha(Cargo cargo, IReadOnlyCollection<Trilha> trilhas) =>
+        cargo.PortaDeEntrada
+            ? trilhas.Any(t => t.Ativo)
+            : trilhas.Any(t => t.Ativo && t.Etapas.Any(e => e.CargoId == cargo.Id));
 
     /// <summary>Sem data registrada também conta como desatualizado.</summary>
     public static bool EstaDesatualizado(DateOnly? data, DateOnly hoje, int meses) =>

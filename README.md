@@ -41,7 +41,9 @@ Usa o banco em memória com os 39 cargos da planilha do RH, as 6 trilhas propost
    ```bash
    psql -d trilhas -f database/001_estrutura.sql
    psql -d trilhas -f database/002_carga_inicial.sql
+   psql -d trilhas -f database/003_portas_de_entrada.sql
    ```
+   Em um banco que já existe, rode só o `003`: ele cria a coluna `porta_de_entrada` e os cargos Jovem Aprendiz e Estagiário (pode rodar mais de uma vez).
 2. Ajuste `ConnectionStrings:Trilhas` no `appsettings.json` (ou em variável de ambiente `ConnectionStrings__Trilhas`). Não deixe a senha no arquivo em produção.
 3. Rode:
    ```bash
@@ -59,6 +61,7 @@ src/
   TrilhasCarreira.Infraestrutura.Memoria/  Banco em memória para demonstração e testes
   TrilhasCarreira.Web/                     Telas (Pages/), serviços (Servicos/), API (Api/), autenticação
 database/                                  Scripts SQL de estrutura e carga inicial
+frontend/                                  Front-end Angular 22 que consome a API
 ```
 
 ## Regras de negócio implementadas
@@ -69,21 +72,44 @@ database/                                  Scripts SQL de estrutura e carga inic
 - **Fluxo de revisão (RN04)**: criar ou alterar um cargo gera uma revisão (rascunho → aguardando aprovação → aprovada ou reprovada). A ficha publicada só muda quando o RH Admin aprova, e a data da última atualização passa a ser o dia da aprovação. Só há uma revisão em andamento por cargo.
 - **Competências**: cada cargo tem sua lista de competências (tabela `cargo_competencias`), editada no formulário do cargo, uma por linha. Elas fazem parte da ficha: entram na revisão, aparecem na comparação da aprovação e são excluídas junto com o cargo.
 - **Exclusão lógica**: cargos e trilhas excluídos saem das telas e dos indicadores, mas ficam no banco. Um cargo que está numa trilha não pode ser excluído.
+- **Porta de entrada**: cargos marcados como "porta de entrada em todas as trilhas" (Jovem Aprendiz e Estagiário) aparecem antes da etapa 1 em toda trilha ativa, sem precisar adicioná-los. Eles não podem entrar nas etapas, não contam como "cargo sem trilha" e entram no caminho mostrado na lista de trilhas. A marcação faz parte da ficha do cargo e passa pela revisão como os outros campos.
 - **Regra salarial (RN06)**: ao salvar uma trilha, a tela avisa quando um passo leva a um cargo com salário-base menor (esse passo não aparecerá para o colaborador). O salário-base nunca aparece fora das telas do RH.
 
 ## API (todas as rotas exigem o perfil RH Admin)
 
 | Método | Rota |
 |---|---|
-| GET | `/api/indicadores` |
+| GET | `/api/indicadores` e `/api/indicadores/cargos-sem-trilha` |
 | GET | `/api/acoes-necessarias?tag=SemTrilha&pagina=1` e `/api/acoes-necessarias/resumo` |
 | GET / POST | `/api/cargos` (busca e cadastro) |
 | GET / DELETE | `/api/cargos/{id}` |
 | PUT | `/api/cargos/{id}/revisao?enviar=true` |
-| GET | `/api/revisoes` |
+| GET | `/api/revisoes` e `/api/revisoes/{id}` (com as diferenças para a aprovação) |
 | POST | `/api/revisoes/{id}/aprovar` e `/api/revisoes/{id}/reprovar` |
 | GET / POST | `/api/trilhas` |
-| PUT / DELETE | `/api/trilhas/{id}` |
+| GET / PUT / DELETE | `/api/trilhas/{id}` |
+
+## Front-end Angular (`frontend/`)
+
+Front-end separado em **Angular 22** que usa só a API acima, com as mesmas telas e o mesmo visual das telas Razor: Indicadores, Cargos sem trilha, Ações necessárias, Cadastre um cargo (lista e ficha), Revisões (lista e aprovação) e Cadastre uma trilha (lista e montagem das etapas). Pré-requisito: Node.js 22 ou mais novo.
+
+1. Suba a API (por exemplo, a demonstração em memória, que responde em `http://localhost:5080`).
+2. Em outro terminal:
+   ```bash
+   cd frontend
+   npm install
+   npm start
+   ```
+3. Abra `http://localhost:4200`.
+
+Em desenvolvimento, o `ng serve` repassa `/api` para `http://localhost:5080` (`frontend/proxy.conf.json`), então não é preciso liberar CORS. Em produção, publique o `frontend/dist/frontend/browser` (gerado por `npm run build`) no mesmo endereço da API, ou atrás do mesmo proxy, para que `/api` continue no mesmo domínio e o SSO valha para os dois.
+
+```
+frontend/src/app/
+  api/            modelos.ts (tipos da API) e api.service.ts (um método por endpoint)
+  compartilhado/  cabeçalho, lista de erros, mensagens de retorno e formatação (datas, R$, tags)
+  paginas/        uma tela por arquivo; parâmetros de rota e de busca chegam como input()
+```
 
 ## O que a TI precisa completar antes de produção
 

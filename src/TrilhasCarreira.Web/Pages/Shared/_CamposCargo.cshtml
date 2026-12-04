@@ -11,6 +11,7 @@
         <label>Salário-base <span class="dica">Só o RH vê. Define quais passos aparecem na trilha.</span><input asp-for="SalarioBase" type="number" step="0.01" min="0" /></label>
         <label>Data da última atualização<input value="@(ViewData["DataAtualizacao"] ?? "Sem data registrada")" readonly /></label>
         <label class="checkbox"><input asp-for="Lideranca" /> Cargo de liderança</label>
+        <label class="checkbox"><input asp-for="PortaDeEntrada" /> Porta de entrada em todas as trilhas <span class="dica">Ex.: Jovem Aprendiz, Estagiário</span></label>
     </div>
 </fieldset>
 

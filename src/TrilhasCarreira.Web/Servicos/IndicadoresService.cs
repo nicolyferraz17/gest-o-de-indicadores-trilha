@@ -70,7 +70,7 @@ public class IndicadoresService
         var trilhas = await _trilhas.ListarAtivasAsync(ct);
         var porCargo = (await _consultas.ColaboradoresPorCargoAsync(int.MaxValue, ct)).ToDictionary(x => x.Id, x => x.Quantidade);
         return (await _cargos.ListarAtivosAsync(ct))
-            .Where(c => c.Publicado && !Dominio.Regras.RegrasAcoes.EstaEmTrilha(c.Id, trilhas))
+            .Where(c => c.Publicado && !Dominio.Regras.RegrasAcoes.EstaEmTrilha(c, trilhas))
             .Select(c => new CargoSemTrilha(c.Id, c.Titulo, c.Area, c.Setor, porCargo.GetValueOrDefault(c.Id)))
             .OrderBy(c => c.Titulo)
             .ToList();

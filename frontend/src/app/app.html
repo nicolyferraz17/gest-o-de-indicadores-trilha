@@ -1,0 +1,42 @@
+<div class="pagina-app">
+  <header class="navbar">
+    <span class="navbar-divisor">|</span>
+    <span class="navbar-titulo">Trilhas de carreira</span>
+  </header>
+
+  <div class="corpo">
+    <nav class="menu-lateral" aria-label="Menu">
+      @for (item of menu; track item.rotulo) {
+        @if (item.link) {
+          <a class="menu-item" [routerLink]="item.link" [class.ativo]="ativo(item)" [attr.aria-current]="ativo(item) ? 'page' : null">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path [attr.d]="item.icone" /></svg>
+            {{ item.rotulo }}
+          </a>
+        } @else {
+          <span class="menu-item desabilitado" title="Tela do colaborador, ainda não construída">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path [attr.d]="item.icone" /></svg>
+            {{ item.rotulo }}
+          </span>
+        }
+      }
+    </nav>
+
+    <main class="conteudo">
+      @for (m of mensagens.atuais(); track $index) {
+        <div [class]="m.tipo === 'sucesso' ? 'alerta-sucesso' : 'alerta alerta-aviso'" role="status">
+          {{ m.texto }}
+          @if (m.itens?.length) {
+            <ul>
+              @for (i of m.itens; track $index) {
+                <li>{{ i }}</li>
+              }
+            </ul>
+          }
+        </div>
+      }
+      <router-outlet />
+    </main>
+  </div>
+</div>

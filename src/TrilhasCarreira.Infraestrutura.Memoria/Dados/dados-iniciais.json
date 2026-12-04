@@ -1375,7 +1375,47 @@
    "criteriosDeSucesso": "Realizar entregas com pontualidade e segurança, assegurando a integridade da carga, o bom estado do veículo e a satisfação dos clientes atendidos.",
    "dataUltimaAtualizacao": null,
    "competencias": []
-  }
+ },
+ {
+   "id": 40,
+   "titulo": "Jovem Aprendiz",
+   "lideranca": false,
+   "portaDeEntrada": true,
+   "area": null,
+   "setor": null,
+   "familia": null,
+   "cbo": null,
+   "salarioBase": null,
+   "missaoDoCargo": null,
+   "descricaoSumaria": null,
+   "atividadesResponsabilidades": null,
+   "processosDaArea": null,
+   "requisitosTecnicos": null,
+   "indicadoresDeResultado": null,
+   "criteriosDeSucesso": null,
+   "dataUltimaAtualizacao": null,
+   "competencias": []
+ },
+ {
+   "id": 41,
+   "titulo": "Estagiário",
+   "lideranca": false,
+   "portaDeEntrada": true,
+   "area": null,
+   "setor": null,
+   "familia": null,
+   "cbo": null,
+   "salarioBase": null,
+   "missaoDoCargo": null,
+   "descricaoSumaria": null,
+   "atividadesResponsabilidades": null,
+   "processosDaArea": null,
+   "requisitosTecnicos": null,
+   "indicadoresDeResultado": null,
+   "criteriosDeSucesso": null,
+   "dataUltimaAtualizacao": null,
+   "competencias": []
+ }
  ],
  "trilhas": [
   {

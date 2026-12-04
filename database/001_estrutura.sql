@@ -7,6 +7,7 @@ CREATE TABLE cargos (
     id                           SERIAL PRIMARY KEY,
     titulo                       VARCHAR(150) NOT NULL,
     lideranca                    BOOLEAN      NOT NULL DEFAULT FALSE,
+    porta_de_entrada             BOOLEAN      NOT NULL DEFAULT FALSE, -- Jovem Aprendiz, Estagiário: entrada de todas as trilhas
     area                         VARCHAR(120),
     setor                        VARCHAR(120),
     familia                      VARCHAR(120),

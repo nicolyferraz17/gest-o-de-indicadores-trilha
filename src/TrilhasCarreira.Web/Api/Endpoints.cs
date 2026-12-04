@@ -21,6 +21,7 @@ public static class Endpoints
 
         // Indicadores
         api.MapGet("/indicadores", async (IndicadoresService s, CancellationToken ct) => Results.Ok(await s.MontarAsync(ct)));
+        api.MapGet("/indicadores/cargos-sem-trilha", async (IndicadoresService s, CancellationToken ct) => Results.Ok(await s.CargosSemTrilhaAsync(ct)));
 
         // Ações necessárias
         api.MapGet("/acoes-necessarias", async (TagAcao? tag, int? pagina, int? itensPorPagina, AcoesNecessariasService s, CancellationToken ct) =>
@@ -59,6 +60,23 @@ public static class Endpoints
                 x.Id, x.CargoId, Cargo = x.Cargo?.Titulo, Status = x.Status.ToString(), Origem = x.Origem.ToString(),
                 x.CriadaPor, x.AtualizadaEm
             })));
+        api.MapGet("/revisoes/{id:int}", async (int id, IRevisaoRepository revisoes, ICargoRepository cargos, CancellationToken ct) =>
+        {
+            var revisao = await revisoes.ObterAsync(id, ct);
+            if (revisao is null) return Results.NotFound();
+            var cargo = await cargos.ObterAsync(revisao.CargoId, ct);
+            var diferencas = cargo is null
+                ? new List<(string Campo, string? Atual, string? Proposto)>()
+                : CargoService.Diferencas(cargo.Publicado ? cargo : new Cargo(), revisao.Dados);
+            return Results.Ok(new
+            {
+                revisao.Id, revisao.CargoId, Cargo = cargo?.Titulo, CargoPublicado = cargo?.Publicado ?? false,
+                Status = revisao.Status.ToString(), Origem = revisao.Origem.ToString(),
+                revisao.Dados, revisao.CriadaPor, revisao.CriadaEm, revisao.AtualizadaEm,
+                revisao.DecididaPor, revisao.DecididaEm, revisao.Motivo,
+                Diferencas = diferencas.Select(d => new { d.Campo, d.Atual, d.Proposto })
+            });
+        });
         api.MapPost("/revisoes/{id:int}/aprovar", async (int id, CargoService s, HttpContext http, CancellationToken ct) =>
         {
             var res = await s.AprovarAsync(id, Usuario.Nome(http.User), ct);
@@ -72,6 +90,14 @@ public static class Endpoints
 
         // Trilhas
         api.MapGet("/trilhas", async (string? busca, TrilhaService s, CancellationToken ct) => Results.Ok(await s.ListarAsync(busca, ct)));
+        api.MapGet("/trilhas/{id:int}", async (int id, ITrilhaRepository r, CancellationToken ct) =>
+            await r.ObterAsync(id, ct) is { Ativo: true } t
+                ? Results.Ok(new
+                {
+                    t.Id, t.Nome, t.Area, t.Descricao, t.AtualizadoEm,
+                    Etapas = t.EtapasOrdenadas.Select(e => new { e.CargoId, e.Ordem, Cargo = e.Cargo?.Titulo, e.Cargo?.SalarioBase })
+                })
+                : Results.NotFound());
         api.MapPost("/trilhas", async (TrilhaEntrada e, TrilhaService s, CancellationToken ct) =>
         {
             var (res, id) = await s.SalvarAsync(null, e.Nome, e.Area, e.Descricao, e.CargosEmOrdem, ct);

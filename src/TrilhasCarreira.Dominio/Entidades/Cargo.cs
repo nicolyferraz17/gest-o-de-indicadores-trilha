@@ -8,6 +8,8 @@ public class Cargo
     public int Id { get; set; }
     public string Titulo { get; set; } = string.Empty;
     public bool Lideranca { get; set; }
+    /// <summary>Porta de entrada de todas as trilhas (ex.: Jovem Aprendiz, Estagiário): aparece antes da etapa 1 em toda trilha ativa.</summary>
+    public bool PortaDeEntrada { get; set; }
     public string? Area { get; set; }
     public string? Setor { get; set; }
     /// <summary>Família de cargos (coluna "Agrupamento" da planilha do RH).</summary>
@@ -47,6 +49,7 @@ public class Cargo
     {
         Titulo = d.Titulo.Trim();
         Lideranca = d.Lideranca;
+        PortaDeEntrada = d.PortaDeEntrada;
         Area = Limpar(d.Area);
         Setor = Limpar(d.Setor);
         Familia = Limpar(d.Familia);
@@ -68,6 +71,7 @@ public class Cargo
     {
         Titulo = Titulo,
         Lideranca = Lideranca,
+        PortaDeEntrada = PortaDeEntrada,
         Area = Area,
         Setor = Setor,
         Familia = Familia,
@@ -92,6 +96,8 @@ public class DadosCargo
 {
     public string Titulo { get; set; } = string.Empty;
     public bool Lideranca { get; set; }
+    /// <summary>Porta de entrada de todas as trilhas (ex.: Jovem Aprendiz, Estagiário): aparece antes da etapa 1 em toda trilha ativa.</summary>
+    public bool PortaDeEntrada { get; set; }
     public string? Area { get; set; }
     public string? Setor { get; set; }
     public string? Familia { get; set; }
