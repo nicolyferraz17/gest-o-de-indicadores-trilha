@@ -2,7 +2,6 @@ import { Component, OnInit, computed, inject, input, signal } from '@angular/cor
 import { rxResource } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { map } from 'rxjs';
 import { Api } from '../api/api.service';
 import { ItemTrilha } from '../api/modelos';
 import { Cabecalho } from '../compartilhado/cabecalho';
@@ -18,21 +17,6 @@ import { Mensagens } from '../compartilhado/mensagens';
     <app-cabecalho titulo="Cadastre uma trilha" [caminho]="[{ rotulo: 'Cadastre uma trilha' }]">
       Trilhas de carreira: a sequência de cargos que o colaborador pode seguir.
     </app-cabecalho>
-
-    <div class="legenda">
-      <div class="cartao cartao-compacto">
-        <span class="kpi-rotulo">Revisões aguardando aprovação</span>
-        <span class="kpi-valor">{{ aguardando.hasValue() ? aguardando.value() : '…' }}</span>
-        <span>Fichas alteradas que só aparecem para o colaborador depois da aprovação.</span>
-        <a class="botao botao-primario botao-kpi" routerLink="/revisoes">Revisões</a>
-      </div>
-      <div class="cartao cartao-compacto">
-        <span class="kpi-rotulo">Cargos sem trilha vinculada</span>
-        <span class="kpi-valor">{{ resumo.hasValue() ? resumo.value().semTrilha : '…' }}</span>
-        <span>Cargos cadastrados que ainda não estão em nenhuma trilha.</span>
-        <a class="botao botao-contorno botao-kpi" routerLink="/indicadores/cargos-sem-trilha">Ver cargos sem trilha</a>
-      </div>
-    </div>
 
     <app-erros [erros]="errosAcao()" />
     @if (trilhas.error(); as e) {
@@ -118,12 +102,6 @@ export class TrilhasListaPagina implements OnInit {
     params: () => this.buscaAtual(),
     stream: ({ params }) => this.api.trilhas(params),
   });
-
-  /** GET /api/revisoes (só as que aguardam aprovação) e GET /api/acoes-necessarias/resumo */
-  protected readonly aguardando = rxResource({
-    stream: () => this.api.revisoes().pipe(map((r) => r.filter((x) => x.status === 'AguardandoAprovacao').length)),
-  });
-  protected readonly resumo = rxResource({ stream: () => this.api.resumoAcoes() });
 
   protected readonly confirmando = signal<number | null>(null);
   protected readonly excluindo = signal(false);

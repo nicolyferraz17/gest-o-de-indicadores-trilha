@@ -27,15 +27,15 @@ import { errosDaApi, fmt } from '../compartilhado/formatos';
           <span class="kpi-valor">{{ p.trilhasCadastradas }}</span>
           <span class="kpi-detalhe"><b>{{ p.colaboradoresEmTrilhas }}</b> colaboradores em trilhas</span>
         </a>
-        <a class="cartao kpi kpi-link" routerLink="/cargos">
-          <span class="kpi-rotulo">Cargos cadastrados</span>
-          <span class="kpi-valor">{{ p.cargosCadastrados }}</span>
-          <span class="kpi-detalhe"><b>{{ p.colaboradoresEmCargos }}</b> colaboradores com cargo</span>
-        </a>
         <a class="cartao kpi kpi-link" routerLink="/indicadores/cargos-sem-trilha">
           <span class="kpi-rotulo">Cargos sem trilha</span>
           <span class="kpi-valor">{{ p.cargosSemTrilha }}</span>
           <span class="kpi-detalhe"><b>{{ p.colaboradoresEmCargosSemTrilha }}</b> colaboradores nesses cargos</span>
+        </a>
+        <a class="cartao kpi kpi-link" routerLink="/cargos">
+          <span class="kpi-rotulo">Cargos cadastrados</span>
+          <span class="kpi-valor">{{ p.cargosCadastrados }}</span>
+          <span class="kpi-detalhe"><b>{{ p.colaboradoresEmCargos }}</b> colaboradores com cargo</span>
         </a>
         <a class="cartao kpi kpi-link" routerLink="/acoes-necessarias">
           <span class="kpi-rotulo">Ações necessárias</span>
