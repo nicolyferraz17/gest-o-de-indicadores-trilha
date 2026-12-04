@@ -45,11 +45,18 @@ jobs:
           Banco__Provedor: Postgres
           ConnectionStrings__Trilhas: Host=localhost;Database=trilhas;Username=postgres;Password=postgres
         run: |
-          dotnet run --project src/TrilhasCarreira.Web -c Release --no-build &
+          dotnet run --project src/TrilhasCarreira.Web -c Release --no-build > api.log 2>&1 &
           for i in $(seq 1 30); do curl -sf http://localhost:5080/api/indicadores > /dev/null && break; sleep 2; done
-          code=$(curl -s -o /dev/null -w '%{http_code}' http://localhost:5080/api/indicadores)
+          code=$(curl -s -o resposta.json -w '%{http_code}' http://localhost:5080/api/indicadores)
           echo "$code /api/indicadores"
-          test "$code" = "200"
+          if [ "$code" != "200" ]; then
+            echo "--- resposta ---"; cat resposta.json; echo
+            echo "--- log da API ---"; cat api.log
+            # Mostra o erro também no resumo da execução (aba Annotations).
+            erro=$(grep -m1 -E "Exception|error|fail:" -A3 api.log | tr '\n' ' ' | cut -c1-900)
+            echo "::error title=API de Indicadores respondeu $code::${erro:-sem log de erro; veja o passo completo}"
+            exit 1
+          fi
 
   frontend:
     runs-on: ubuntu-latest
