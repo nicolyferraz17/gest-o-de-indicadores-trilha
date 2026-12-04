@@ -41,21 +41,35 @@ public class IndicadoresQuery : IIndicadoresQuery
     public Task<int> ColaboradoresComCargoAsync(CancellationToken ct = default) =>
         _db.Colaboradores.CountAsync(c => c.Ativo && c.CargoAtualId != null, ct);
 
-    public Task<List<ContagemPorItem>> ColaboradoresPorTrilhaAsync(CancellationToken ct = default) =>
-        _db.Trilhas.Where(t => t.Ativo)
-            .Select(t => new ContagemPorItem(t.Id, t.Nome,
-                _db.InscricoesTrilha.Count(i => i.TrilhaId == t.Id
-                    && _db.Colaboradores.Any(c => c.Id == i.ColaboradorId && c.Ativo))))
+    // Ordena num tipo anônimo e só depois cria o ContagemPorItem: o EF não traduz
+    // OrderBy sobre propriedades de um record criado por construtor.
+    public async Task<List<ContagemPorItem>> ColaboradoresPorTrilhaAsync(CancellationToken ct = default) =>
+        (await _db.Trilhas.Where(t => t.Ativo)
+            .Select(t => new
+            {
+                t.Id,
+                t.Nome,
+                Quantidade = _db.InscricoesTrilha.Count(i => i.TrilhaId == t.Id
+                    && _db.Colaboradores.Any(c => c.Id == i.ColaboradorId && c.Ativo))
+            })
             .OrderByDescending(x => x.Quantidade).ThenBy(x => x.Nome)
-            .ToListAsync(ct);
+            .ToListAsync(ct))
+        .Select(x => new ContagemPorItem(x.Id, x.Nome, x.Quantidade))
+        .ToList();
 
-    public Task<List<ContagemPorItem>> ColaboradoresPorCargoAsync(int limite, CancellationToken ct = default) =>
-        _db.Cargos.Where(c => c.Ativo)
-            .Select(c => new ContagemPorItem(c.Id, c.Titulo,
-                _db.Colaboradores.Count(k => k.Ativo && k.CargoAtualId == c.Id)))
+    public async Task<List<ContagemPorItem>> ColaboradoresPorCargoAsync(int limite, CancellationToken ct = default) =>
+        (await _db.Cargos.Where(c => c.Ativo)
+            .Select(c => new
+            {
+                c.Id,
+                Nome = c.Titulo,
+                Quantidade = _db.Colaboradores.Count(k => k.Ativo && k.CargoAtualId == c.Id)
+            })
             .OrderByDescending(x => x.Quantidade).ThenBy(x => x.Nome)
             .Take(limite)
-            .ToListAsync(ct);
+            .ToListAsync(ct))
+        .Select(x => new ContagemPorItem(x.Id, x.Nome, x.Quantidade))
+        .ToList();
 
     public Task<List<ContagemPorItem>> CargosMaisVistosAsync(DateTime desde, int limite, CancellationToken ct = default) =>
         (from v in _db.VisualizacoesCargo
